@@ -108,7 +108,7 @@ class ServerNamespaceManagementOpenApiServiceTest {
 
     assertThat(result.getNamespaceName()).isEqualTo(PUBLIC_NAMESPACE);
     assertThat(result.getItems()).hasSize(1);
-    assertThat(result.getItems().get(0).getKey()).isEqualTo("timeout");
+    assertThat(result.getItems().getFirst().getKey()).isEqualTo("timeout");
     assertThat(result.getExtendInfo().getIsConfigHidden()).isFalse();
     verify(unifiedPermissionValidator, never()).shouldHideConfigToCurrentUser(APP_ID, ENV, CLUSTER,
         LINKED_NAMESPACE);

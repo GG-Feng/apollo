@@ -56,9 +56,9 @@ public class FavoriteServiceTest extends AbstractIntegrationTest {
 
     Assert.assertEquals(1, createdFavorites.size());
 
-    Assert.assertEquals(FavoriteService.POSITION_DEFAULT, createdFavorites.get(0).getPosition());
-    Assert.assertEquals(testUser, createdFavorites.get(0).getUserId());
-    Assert.assertEquals(testApp, createdFavorites.get(0).getAppId());
+    Assert.assertEquals(FavoriteService.POSITION_DEFAULT, createdFavorites.getFirst().getPosition());
+    Assert.assertEquals(testUser, createdFavorites.getFirst().getUserId());
+    Assert.assertEquals(testApp, createdFavorites.getFirst().getAppId());
 
   }
 
@@ -147,7 +147,7 @@ public class FavoriteServiceTest extends AbstractIntegrationTest {
 
     List<Favorite> favorites =
         favoriteService.search(testUser, null, PageRequest.of(0, 10), testUser);
-    Favorite firstFavorite = favorites.get(0);
+    Favorite firstFavorite = favorites.getFirst();
     Favorite secondFavorite = favorites.get(1);
 
     Assert.assertEquals(toAdjustFavoriteId, firstFavorite.getId());

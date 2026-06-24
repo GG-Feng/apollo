@@ -93,7 +93,7 @@ public class ConfigsExportController {
 
     // properties file or public namespace has not suffix (.properties)
     if (fileNameSplit.size() <= 1
-        || !ConfigFileFormat.isValidFormat(fileNameSplit.get(fileNameSplit.size() - 1))) {
+        || !ConfigFileFormat.isValidFormat(fileNameSplit.getLast())) {
       fileName = Joiner.on(".").join(namespaceName, ConfigFileFormat.Properties.getValue());
     }
 

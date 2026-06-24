@@ -92,10 +92,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(defaultNamespace, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(defaultNamespace, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -120,10 +120,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(defaultNamespace, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(defaultNamespace, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -150,10 +150,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -183,10 +183,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespaceWithIncorrectCase, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespaceWithIncorrectCase, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -215,10 +215,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(namespace, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(namespace, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -244,12 +244,12 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(defaultNamespace, notifications.get(0).getNamespaceName());
-    assertEquals(newNotificationId, notifications.get(0).getNotificationId());
+    assertEquals(defaultNamespace, notifications.getFirst().getNamespaceName());
+    assertEquals(newNotificationId, notifications.getFirst().getNotificationId());
 
     String key = assembleKey(someAppId, ConfigConsts.CLUSTER_NAME_DEFAULT,
         ConfigConsts.NAMESPACE_APPLICATION);
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertEquals(newNotificationId, messages.get(key).longValue());
@@ -278,10 +278,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -312,10 +312,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -348,10 +348,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -382,10 +382,10 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertNotEquals(0, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertNotEquals(0, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertNotEquals(ConfigConsts.NOTIFICATION_ID_PLACEHOLDER, messages.get(key).longValue());
@@ -413,11 +413,11 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertEquals(newNotificationId, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertEquals(newNotificationId, notifications.getFirst().getNotificationId());
 
     String key = assembleKey(publicAppId, ConfigConsts.CLUSTER_NAME_DEFAULT, somePublicNamespace);
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertEquals(newNotificationId, messages.get(key).longValue());
@@ -449,11 +449,11 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNameWithIncorrectCase, notifications.get(0).getNamespaceName());
-    assertEquals(newNotificationId, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNameWithIncorrectCase, notifications.getFirst().getNamespaceName());
+    assertEquals(newNotificationId, notifications.getFirst().getNotificationId());
 
     String key = assembleKey(publicAppId, ConfigConsts.CLUSTER_NAME_DEFAULT, somePublicNamespace);
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertEquals(newNotificationId, messages.get(key).longValue());
@@ -485,11 +485,11 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNameWithIncorrectCase, notifications.get(0).getNamespaceName());
-    assertEquals(newNotificationId, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNameWithIncorrectCase, notifications.getFirst().getNamespaceName());
+    assertEquals(newNotificationId, notifications.getFirst().getNotificationId());
 
     String key = assembleKey(publicAppId, ConfigConsts.CLUSTER_NAME_DEFAULT, somePublicNamespace);
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertEquals(newNotificationId, messages.get(key).longValue());
@@ -521,11 +521,11 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertEquals(newNotificationId, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertEquals(newNotificationId, notifications.getFirst().getNotificationId());
 
     String key = assembleKey(publicAppId, ConfigConsts.CLUSTER_NAME_DEFAULT, somePublicNamespace);
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertEquals(newNotificationId, messages.get(key).longValue());
@@ -557,11 +557,11 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     List<ApolloConfigNotification> notifications = result.getBody();
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertEquals(newNotificationId, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertEquals(newNotificationId, notifications.getFirst().getNotificationId());
 
     String key = assembleKey(publicAppId, ConfigConsts.CLUSTER_NAME_DEFAULT, somePublicNamespace);
-    ApolloNotificationMessages messages = result.getBody().get(0).getMessages();
+    ApolloNotificationMessages messages = result.getBody().getFirst().getMessages();
     assertEquals(1, messages.getDetails().size());
     assertTrue(messages.has(key));
     assertEquals(newNotificationId, messages.get(key).longValue());
@@ -591,11 +591,11 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(2, notifications.size());
 
-    Set<String> outDatedNamespaces = Sets.newHashSet(notifications.get(0).getNamespaceName(),
+    Set<String> outDatedNamespaces = Sets.newHashSet(notifications.getFirst().getNamespaceName(),
         notifications.get(1).getNamespaceName());
     assertEquals(Sets.newHashSet(defaultNamespace, somePublicNamespace), outDatedNamespaces);
 
-    Set<Long> newNotificationIds = Sets.newHashSet(notifications.get(0).getNotificationId(),
+    Set<Long> newNotificationIds = Sets.newHashSet(notifications.getFirst().getNotificationId(),
         notifications.get(1).getNotificationId());
     assertEquals(Sets.newHashSet(newDefaultNamespaceNotificationId, newPublicNamespaceNotification),
         newNotificationIds);
@@ -605,7 +605,7 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     String publicNamespaceKey =
         assembleKey(publicAppId, ConfigConsts.CLUSTER_NAME_DEFAULT, somePublicNamespace);
 
-    ApolloNotificationMessages firstMessages = notifications.get(0).getMessages();
+    ApolloNotificationMessages firstMessages = notifications.getFirst().getMessages();
     ApolloNotificationMessages secondMessages = notifications.get(1).getMessages();
 
     assertEquals(1, firstMessages.getDetails().size());
@@ -649,12 +649,12 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(2, notifications.size());
 
-    Set<String> outDatedNamespaces = Sets.newHashSet(notifications.get(0).getNamespaceName(),
+    Set<String> outDatedNamespaces = Sets.newHashSet(notifications.getFirst().getNamespaceName(),
         notifications.get(1).getNamespaceName());
     assertEquals(Sets.newHashSet(someDefaultNamespaceWithIncorrectCase,
         somePublicNamespaceWithIncorrectCase), outDatedNamespaces);
 
-    Set<Long> newNotificationIds = Sets.newHashSet(notifications.get(0).getNotificationId(),
+    Set<Long> newNotificationIds = Sets.newHashSet(notifications.getFirst().getNotificationId(),
         notifications.get(1).getNotificationId());
     assertEquals(Sets.newHashSet(newDefaultNamespaceNotificationId, newPublicNamespaceNotification),
         newNotificationIds);
@@ -664,7 +664,7 @@ public class NotificationControllerV2IntegrationTest extends AbstractBaseIntegra
     String publicNamespaceKey =
         assembleKey(publicAppId, ConfigConsts.CLUSTER_NAME_DEFAULT, somePublicNamespace);
 
-    ApolloNotificationMessages firstMessages = notifications.get(0).getMessages();
+    ApolloNotificationMessages firstMessages = notifications.getFirst().getMessages();
     ApolloNotificationMessages secondMessages = notifications.get(1).getMessages();
 
     assertEquals(1, firstMessages.getDetails().size());

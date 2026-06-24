@@ -74,7 +74,7 @@ public class KubernetesDiscoveryServiceTest {
         kubernetesDiscoveryService.getServiceInstances(ServiceNameConsts.APOLLO_CONFIGSERVICE);
 
     assertEquals(1, serviceDTOList.size());
-    ServiceDTO serviceDTO = serviceDTOList.get(0);
+    ServiceDTO serviceDTO = serviceDTOList.getFirst();
 
     assertEquals(ServiceNameConsts.APOLLO_CONFIGSERVICE, serviceDTO.getAppName());
     assertEquals(String.format("%s:%s", ServiceNameConsts.APOLLO_CONFIGSERVICE, someUrl),
@@ -93,7 +93,7 @@ public class KubernetesDiscoveryServiceTest {
         kubernetesDiscoveryService.getServiceInstances(ServiceNameConsts.APOLLO_ADMINSERVICE);
 
     assertEquals(2, serviceDTOList.size());
-    ServiceDTO serviceDTO = serviceDTOList.get(0);
+    ServiceDTO serviceDTO = serviceDTOList.getFirst();
 
     assertEquals(ServiceNameConsts.APOLLO_ADMINSERVICE, serviceDTO.getAppName());
     assertEquals(String.format("%s:%s", ServiceNameConsts.APOLLO_ADMINSERVICE, someUrl),

@@ -325,7 +325,7 @@ public class ReleaseService {
       return null;
     }
 
-    String operationContextJson = releaseHistories.getContent().get(0).getOperationContext();
+    String operationContextJson = releaseHistories.getContent().getFirst().getOperationContext();
     if (Strings.isNullOrEmpty(operationContextJson)
         || !operationContextJson.contains(ReleaseOperationContext.BRANCH_RELEASE_KEYS)) {
       return null;
@@ -550,7 +550,7 @@ public class ReleaseService {
       branchReleaseKeys = null;
     }
 
-    Release abandonedRelease = parentNamespaceTwoLatestActiveRelease.get(0);
+    Release abandonedRelease = parentNamespaceTwoLatestActiveRelease.getFirst();
     Release parentNamespaceNewLatestRelease = parentNamespaceTwoLatestActiveRelease.get(1);
 
     Map<String, String> parentNamespaceAbandonedConfiguration =

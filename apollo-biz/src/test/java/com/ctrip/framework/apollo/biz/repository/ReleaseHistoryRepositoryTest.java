@@ -46,17 +46,17 @@ public class ReleaseHistoryRepositoryTest extends AbstractIntegrationTest {
     Page<ReleaseHistory> releaseHistoryPage = releaseHistoryRepository
         .findByAppIdAndClusterNameAndNamespaceNameAndBranchNameOrderByIdDesc(APP_ID, CLUSTER_NAME,
             NAMESPACE_NAME, BRANCH_NAME, PageRequest.of(1, 1));
-    assertEquals(5, releaseHistoryPage.getContent().get(0).getId());
+    assertEquals(5, releaseHistoryPage.getContent().getFirst().getId());
 
     releaseHistoryPage = releaseHistoryRepository
         .findByAppIdAndClusterNameAndNamespaceNameAndBranchNameOrderByIdDesc(APP_ID, CLUSTER_NAME,
             NAMESPACE_NAME, BRANCH_NAME, PageRequest.of(2, 1));
-    assertEquals(4, releaseHistoryPage.getContent().get(0).getId());
+    assertEquals(4, releaseHistoryPage.getContent().getFirst().getId());
 
     releaseHistoryPage = releaseHistoryRepository
         .findByAppIdAndClusterNameAndNamespaceNameAndBranchNameOrderByIdDesc(APP_ID, CLUSTER_NAME,
             NAMESPACE_NAME, BRANCH_NAME, PageRequest.of(5, 1));
-    assertEquals(1, releaseHistoryPage.getContent().get(0).getId());
+    assertEquals(1, releaseHistoryPage.getContent().getFirst().getId());
 
     releaseHistoryRepository.deleteAll();
     releaseHistoryPage = releaseHistoryRepository
@@ -75,7 +75,7 @@ public class ReleaseHistoryRepositoryTest extends AbstractIntegrationTest {
     Page<ReleaseHistory> releaseHistoryPage = releaseHistoryRepository
         .findByAppIdAndClusterNameAndNamespaceNameAndBranchNameOrderByIdDesc(APP_ID, CLUSTER_NAME,
             NAMESPACE_NAME, BRANCH_NAME, PageRequest.of(releaseHistoryRetentionSize, 1));
-    long releaseMaxId = releaseHistoryPage.getContent().get(0).getId();
+    long releaseMaxId = releaseHistoryPage.getContent().getFirst().getId();
     List<ReleaseHistory> releaseHistories = releaseHistoryRepository
         .findFirst100ByAppIdAndClusterNameAndNamespaceNameAndBranchNameAndIdLessThanEqualOrderByIdAsc(
             APP_ID, CLUSTER_NAME, NAMESPACE_NAME, BRANCH_NAME, releaseMaxId);
@@ -85,7 +85,7 @@ public class ReleaseHistoryRepositoryTest extends AbstractIntegrationTest {
     releaseHistoryPage = releaseHistoryRepository
         .findByAppIdAndClusterNameAndNamespaceNameAndBranchNameOrderByIdDesc(APP_ID, CLUSTER_NAME,
             NAMESPACE_NAME, BRANCH_NAME, PageRequest.of(releaseHistoryRetentionSize, 1));
-    releaseMaxId = releaseHistoryPage.getContent().get(0).getId();
+    releaseMaxId = releaseHistoryPage.getContent().getFirst().getId();
     releaseHistories = releaseHistoryRepository
         .findFirst100ByAppIdAndClusterNameAndNamespaceNameAndBranchNameAndIdLessThanEqualOrderByIdAsc(
             APP_ID, CLUSTER_NAME, NAMESPACE_NAME, BRANCH_NAME, releaseMaxId);

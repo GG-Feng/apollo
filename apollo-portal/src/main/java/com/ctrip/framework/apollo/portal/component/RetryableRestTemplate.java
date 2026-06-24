@@ -274,8 +274,8 @@ public class RetryableRestTemplate {
     if (HttpMethod.GET.equals(method) || HttpMethod.POST.equals(method)
         || HttpMethod.PUT.equals(method) || HttpMethod.DELETE.equals(method)) {
       HttpEntity entity;
-      if (request instanceof HttpEntity) {
-        entity = (HttpEntity) request;
+      if (request instanceof HttpEntity httpEntity) {
+        entity = httpEntity;
         if (extraHeaders != null && !extraHeaders.isEmpty()) {
           HttpHeaders headers = new HttpHeaders();
           headers.addAll(entity.getHeaders());

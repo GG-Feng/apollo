@@ -171,22 +171,13 @@ public class ConfigFileController implements ReleaseMessageListener {
     }
 
     ConfigFileFormat format = determineNamespaceFormat(namespace);
-    HttpHeaders responseHeaders;
-    switch (format) {
-      case JSON:
-        responseHeaders = jsonResponseHeaders;
-        break;
+    HttpHeaders responseHeaders = switch (format) {
+      case JSON: yield jsonResponseHeaders;
       case YML:
-      case YAML:
-        responseHeaders = yamlResponseHeaders;
-        break;
-      case XML:
-        responseHeaders = xmlResponseHeaders;
-        break;
-      default:
-        responseHeaders = plainTextResponseHeaders;
-        break;
-    }
+      case YAML: yield yamlResponseHeaders;
+      case XML: yield xmlResponseHeaders;
+      default: yield plainTextResponseHeaders;
+    };
     return new ResponseEntity<>(result, responseHeaders, HttpStatus.OK);
   }
 

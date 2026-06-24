@@ -138,9 +138,9 @@ public class NamespaceServiceTest extends AbstractUnitTest {
         .thenReturn(Lists.list(application));
     namespaceVOs = namespaceService.findNamespaceBOs(testAppId, Env.DEV, testClusterName);
     assertEquals(1, namespaceVOs.size());
-    NamespaceBO namespaceVO = namespaceVOs.get(0);
+    NamespaceBO namespaceVO = namespaceVOs.getFirst();
     assertEquals(4, namespaceVO.getItems().size());
-    assertEquals("a", namespaceVO.getItems().get(0).getItem().getKey());
+    assertEquals("a", namespaceVO.getItems().getFirst().getItem().getKey());
     assertEquals(2, namespaceVO.getItemModifiedCnt());
     assertEquals(testAppId, namespaceVO.getBaseInfo().getAppId());
     assertEquals(testClusterName, namespaceVO.getBaseInfo().getClusterName());
@@ -200,9 +200,9 @@ public class NamespaceServiceTest extends AbstractUnitTest {
     List<NamespaceUsage> usages =
         namespaceService.getNamespaceUsageByAppId(testAppId, testNamespaceName);
     assertThat(usages).asList().hasSize(1);
-    assertThat(usages.get(0).getInstanceCount()).isEqualTo(8);
-    assertThat(usages.get(0).getBranchInstanceCount()).isEqualTo(9);
-    assertThat(usages.get(0).getLinkedNamespaceCount()).isEqualTo(10);
+    assertThat(usages.getFirst().getInstanceCount()).isEqualTo(8);
+    assertThat(usages.getFirst().getBranchInstanceCount()).isEqualTo(9);
+    assertThat(usages.getFirst().getLinkedNamespaceCount()).isEqualTo(10);
 
     NamespaceUsage usage = namespaceService.getNamespaceUsageByEnv(testAppId, testNamespaceName,
         testEnv, testClusterName);
@@ -372,7 +372,7 @@ public class NamespaceServiceTest extends AbstractUnitTest {
 
     assertNotNull(namespaceBO);
     assertEquals(2, namespaceBO.getItems().size());
-    assertTrue(namespaceBO.getItems().get(0).isModified());
+    assertTrue(namespaceBO.getItems().getFirst().isModified());
     assertTrue(namespaceBO.getItems().get(1).isModified());
   }
 
@@ -398,8 +398,8 @@ public class NamespaceServiceTest extends AbstractUnitTest {
 
     assertNotNull(namespaceBO);
     assertEquals(3, namespaceBO.getItems().size());
-    assertTrue(namespaceBO.getItems().get(0).isDeleted());
-    assertEquals("k1", namespaceBO.getItems().get(0).getItem().getKey());
+    assertTrue(namespaceBO.getItems().getFirst().isDeleted());
+    assertEquals("k1", namespaceBO.getItems().getFirst().getItem().getKey());
   }
 
   @Test

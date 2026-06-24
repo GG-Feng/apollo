@@ -78,7 +78,7 @@ public class AppNamespaceService {
       return null;
     }
 
-    return appNamespaces.get(0);
+    return appNamespaces.getFirst();
   }
 
   private List<AppNamespace> findAllPrivateAppNamespaces(String namespaceName) {

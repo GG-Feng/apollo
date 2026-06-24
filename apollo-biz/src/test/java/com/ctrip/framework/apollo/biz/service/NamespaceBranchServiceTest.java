@@ -85,7 +85,7 @@ public class NamespaceBranchServiceTest extends AbstractIntegrationTest {
     Page<ReleaseHistory> releaseHistories = releaseHistoryService
         .findReleaseHistoriesByNamespace(testApp, testCluster, testNamespace, pageable);
 
-    ReleaseHistory releaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory releaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(1, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.APPLY_GRAY_RULES, releaseHistory.getOperation());
@@ -122,7 +122,7 @@ public class NamespaceBranchServiceTest extends AbstractIntegrationTest {
         .findReleaseHistoriesByNamespace(testApp, testCluster, testNamespace, pageable);
 
     ReleaseHistory firstReleaseHistory = releaseHistories.getContent().get(1);
-    ReleaseHistory secondReleaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory secondReleaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(2, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.APPLY_GRAY_RULES, firstReleaseHistory.getOperation());
@@ -231,7 +231,7 @@ public class NamespaceBranchServiceTest extends AbstractIntegrationTest {
         .findReleaseHistoriesByNamespace(testApp, testCluster, testNamespace, pageable);
 
     ReleaseHistory firstReleaseHistory = releaseHistories.getContent().get(1);
-    ReleaseHistory secondReleaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory secondReleaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(2, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.APPLY_GRAY_RULES, firstReleaseHistory.getOperation());

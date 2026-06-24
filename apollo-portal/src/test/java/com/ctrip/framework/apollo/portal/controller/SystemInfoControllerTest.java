@@ -81,7 +81,7 @@ public class SystemInfoControllerTest {
     SystemInfo systemInfo = systemInfoController.getSystemInfo();
 
     assertEquals(1, systemInfo.getEnvironments().size());
-    EnvironmentInfo envInfo = systemInfo.getEnvironments().get(0);
+    EnvironmentInfo envInfo = systemInfo.getEnvironments().getFirst();
     assertEquals(Env.DEV, envInfo.getEnv());
     assertTrue(envInfo.isActive());
     assertEquals("http://meta", envInfo.getMetaServerAddress());
@@ -101,7 +101,7 @@ public class SystemInfoControllerTest {
 
     SystemInfo systemInfo = systemInfoController.getSystemInfo();
 
-    EnvironmentInfo envInfo = systemInfo.getEnvironments().get(0);
+    EnvironmentInfo envInfo = systemInfo.getEnvironments().getFirst();
     assertNotNull(envInfo.getErrorMessage());
     assertTrue(envInfo.getErrorMessage().contains("failed"));
     assertTrue(envInfo.getErrorMessage().contains("boom"));

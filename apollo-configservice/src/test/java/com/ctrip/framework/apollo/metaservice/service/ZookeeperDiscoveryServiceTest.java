@@ -67,7 +67,7 @@ public class ZookeeperDiscoveryServiceTest {
         .thenReturn(Lists.newArrayList(someServiceInstance));
 
     List<ServiceDTO> serviceDTOList = zookeeperDiscoveryService.getServiceInstances(someServiceId);
-    ServiceDTO serviceDTO = serviceDTOList.get(0);
+    ServiceDTO serviceDTO = serviceDTOList.getFirst();
     assertEquals(1, serviceDTOList.size());
     assertEquals(someServiceId, serviceDTO.getAppName());
     assertEquals("http://1.2.3.4:8080/", serviceDTO.getHomepageUrl());

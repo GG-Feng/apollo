@@ -139,7 +139,7 @@ public class ReleaseService {
     if (CollectionUtils.isEmpty(releases)) {
       return null;
     }
-    return releases.get(0);
+    return releases.getFirst();
 
   }
 

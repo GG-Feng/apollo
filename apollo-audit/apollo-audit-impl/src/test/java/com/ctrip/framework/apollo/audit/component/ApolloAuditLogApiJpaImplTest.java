@@ -276,7 +276,7 @@ public class ApolloAuditLogApiJpaImplTest {
     Mockito.verify(dataInfluenceService, Mockito.times(3)).findBySpanId(Mockito.any());
 
     assertEquals(traceDetailsLength, detailsDTOList.size());
-    assertEquals(dataInfluenceOfEachLog, detailsDTOList.get(0).getDataInfluenceDTOList().size());
+    assertEquals(dataInfluenceOfEachLog, detailsDTOList.getFirst().getDataInfluenceDTOList().size());
   }
 
   @Test

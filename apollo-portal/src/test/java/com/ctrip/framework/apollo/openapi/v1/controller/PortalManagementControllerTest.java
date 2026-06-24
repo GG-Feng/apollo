@@ -382,7 +382,7 @@ public class PortalManagementControllerTest {
     assertEquals(200, response.getStatusCode().value());
     assertNotNull(response.getBody());
     assertEquals(1, response.getBody().size());
-    ConsumerInfo responseBody = (ConsumerInfo) response.getBody().get(0);
+    ConsumerInfo responseBody = (ConsumerInfo) response.getBody().getFirst();
     assertSame(consumerInfo, responseBody);
     assertEquals("consumer-app", responseBody.getAppId());
     assertTrue(responseBody.isAllowCreateApplication());

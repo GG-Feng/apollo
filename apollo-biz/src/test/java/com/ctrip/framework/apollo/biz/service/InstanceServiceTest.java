@@ -150,7 +150,7 @@ public class InstanceServiceTest extends AbstractIntegrationTest {
         instanceService.findActiveInstanceConfigsByReleaseKey(someReleaseKey, pageable);
 
     assertEquals(1, validInstanceConfigs.getContent().size());
-    assertEquals(someInstanceId, validInstanceConfigs.getContent().get(0).getInstanceId());
+    assertEquals(someInstanceId, validInstanceConfigs.getContent().getFirst().getInstanceId());
   }
 
   @Test

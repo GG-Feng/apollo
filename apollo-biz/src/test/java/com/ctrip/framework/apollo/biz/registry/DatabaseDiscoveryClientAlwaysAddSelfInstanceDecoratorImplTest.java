@@ -43,7 +43,7 @@ class DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImplTest {
 
     List<ServiceInstance> serviceInstances = decorator.getInstances(otherServiceName);
     assertEquals(1, serviceInstances.size());
-    ServiceInstance otherServiceNameInstance = serviceInstances.get(0);
+    ServiceInstance otherServiceNameInstance = serviceInstances.getFirst();
     assertEquals(otherServiceName, otherServiceNameInstance.getServiceName());
 
     Mockito.verify(client, Mockito.times(1)).getInstances(Mockito.eq(otherServiceName));

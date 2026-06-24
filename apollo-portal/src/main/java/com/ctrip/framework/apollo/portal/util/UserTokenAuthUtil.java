@@ -33,8 +33,8 @@ public class UserTokenAuthUtil {
 
   public UserToken retrieveUserToken(HttpServletRequest request) {
     Object value = request.getAttribute(USER_TOKEN);
-    if (value instanceof UserToken) {
-      return (UserToken) value;
+    if (value instanceof UserToken token) {
+      return token;
     }
     throw new IllegalStateException("No user token!");
   }

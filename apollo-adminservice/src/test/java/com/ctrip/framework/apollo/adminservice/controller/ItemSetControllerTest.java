@@ -70,7 +70,7 @@ public class ItemSetControllerTest extends AbstractControllerTest {
     Assert.assertEquals(HttpStatus.OK, response.getStatusCode());
     List<Item> items = itemRepository.findByNamespaceIdOrderByLineNumAsc(namespace.getId());
     Assert.assertEquals(createdSize, items.size());
-    Item item0 = items.get(0);
+    Item item0 = items.getFirst();
     Assert.assertEquals("key_0", item0.getKey());
     Assert.assertEquals("created_value_0", item0.getValue());
     Assert.assertEquals("created", item0.getDataChangeCreatedBy());
@@ -156,7 +156,7 @@ public class ItemSetControllerTest extends AbstractControllerTest {
     Assert.assertEquals(HttpStatus.OK, response.getStatusCode());
     List<Item> savedItems = itemRepository.findByNamespaceIdOrderByLineNumAsc(namespace.getId());
     Assert.assertEquals(createdSize, savedItems.size());
-    Item item0 = savedItems.get(0);
+    Item item0 = savedItems.getFirst();
     Assert.assertEquals("key_0", item0.getKey());
     Assert.assertEquals("updated_value_0", item0.getValue());
     Assert.assertEquals("created", item0.getDataChangeCreatedBy());
@@ -272,7 +272,7 @@ public class ItemSetControllerTest extends AbstractControllerTest {
     Assert.assertEquals(HttpStatus.OK, response.getStatusCode());
     List<Item> savedItems = itemRepository.findByNamespaceIdOrderByLineNumAsc(namespace.getId());
     Assert.assertEquals(createdSize - deletedSize, savedItems.size());
-    Item item0 = savedItems.get(0);
+    Item item0 = savedItems.getFirst();
     Assert.assertEquals("key_1", item0.getKey());
     Assert.assertEquals("created_value_1", item0.getValue());
     Assert.assertEquals("created", item0.getDataChangeCreatedBy());

@@ -30,7 +30,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.security.CodeSource;
 import java.security.ProtectionDomain;
 import java.util.ArrayList;
@@ -67,7 +66,7 @@ public class ApolloSqlConverterUtil {
     } catch (URISyntaxException e) {
       throw new IllegalArgumentException(e.getLocalizedMessage(), e);
     }
-    Path path = Paths.get(uri);
+    Path path = Path.of(uri);
     String unixClassPath = path.toString().replace("\\", "/");
 
     if (!unixClassPath.endsWith("/apollo-build-sql-converter/target/classes")) {
@@ -79,7 +78,7 @@ public class ApolloSqlConverterUtil {
   }
 
   public static void ensureDirectories(String targetFilePath) {
-    Path path = Paths.get(targetFilePath);
+    Path path = Path.of(targetFilePath);
     Path dirPath = path.getParent();
     try {
       Files.createDirectories(dirPath);
@@ -127,7 +126,7 @@ public class ApolloSqlConverterUtil {
     StringJoiner joiner = new StringJoiner("\n", "\n", "");
     boolean accept = false;
     try (BufferedReader bufferedReader =
-        Files.newBufferedReader(Paths.get(gistPath), StandardCharsets.UTF_8)) {
+        Files.newBufferedReader(Path.of(gistPath), StandardCharsets.UTF_8)) {
       for (String line = bufferedReader.readLine(); line != null; line =
           bufferedReader.readLine()) {
         if (line.contains("@@gist-start@@")) {
@@ -149,10 +148,10 @@ public class ApolloSqlConverterUtil {
 
   public static List<String> getSqlList(String dir, Set<String> ignoreDirs) {
     List<String> sqlList = new ArrayList<>();
-    if (Files.exists(Paths.get(dir + "/apolloconfigdb.sql"))) {
+    if (Files.exists(Path.of(dir + "/apolloconfigdb.sql"))) {
       sqlList.add(dir + "/apolloconfigdb.sql");
     }
-    if (Files.exists(Paths.get(dir + "/apolloportaldb.sql"))) {
+    if (Files.exists(Path.of(dir + "/apolloportaldb.sql"))) {
       sqlList.add(dir + "/apolloportaldb.sql");
     }
     List<String> deltaSqlList = getDeltaSqlList(dir, ignoreDirs);
@@ -243,7 +242,7 @@ public class ApolloSqlConverterUtil {
   }
 
   private static List<String> getDeltaSqlList(String dir, Set<String> ignoreDirs) {
-    Path dirPath = Paths.get(dir + "/delta");
+    Path dirPath = Path.of(dir + "/delta");
     if (!Files.exists(dirPath)) {
       return Collections.emptyList();
     }

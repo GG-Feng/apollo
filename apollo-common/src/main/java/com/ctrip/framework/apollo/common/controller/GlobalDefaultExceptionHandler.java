@@ -122,13 +122,13 @@ public class GlobalDefaultExceptionHandler {
     Map<String, Object> errorAttributes = new HashMap<>();
     boolean errorHandled = false;
 
-    if (ex instanceof HttpStatusCodeException) {
+    if (ex instanceof HttpStatusCodeException exception) {
       try {
         // try to extract the original error info if it is thrown from apollo programs, e.g. admin
         // service
         errorAttributes =
-            gson.fromJson(((HttpStatusCodeException) ex).getResponseBodyAsString(), mapType);
-        status = ((HttpStatusCodeException) ex).getStatusCode();
+            gson.fromJson(exception.getResponseBodyAsString(), mapType);
+        status = exception.getStatusCode();
         errorHandled = true;
       } catch (Throwable th) {
         // ignore

@@ -134,7 +134,7 @@ public class ReleaseMessageScannerTest extends AbstractUnitTest {
 
     await().untilAsserted(() -> {
       assertEquals(1, receivedMessage.size());
-      assertSame(someReleaseMessage, receivedMessage.get(0));
+      assertSame(someReleaseMessage, receivedMessage.getFirst());
     });
 
     when(releaseMessageRepository.findFirst500ByIdGreaterThanOrderByIdAsc(someId))
@@ -142,7 +142,7 @@ public class ReleaseMessageScannerTest extends AbstractUnitTest {
 
     await().untilAsserted(() -> {
       assertEquals(2, receivedMessage.size());
-      assertSame(someReleaseMessage, receivedMessage.get(0));
+      assertSame(someReleaseMessage, receivedMessage.getFirst());
       assertSame(anotherReleaseMessage, receivedMessage.get(1));
     });
 
@@ -151,7 +151,7 @@ public class ReleaseMessageScannerTest extends AbstractUnitTest {
 
     await().untilAsserted(() -> {
       assertEquals(3, receivedMessage.size());
-      assertSame(someReleaseMessage, receivedMessage.get(0));
+      assertSame(someReleaseMessage, receivedMessage.getFirst());
       assertSame(anotherReleaseMessage, receivedMessage.get(1));
       assertSame(someMissingReleaseMessage, receivedMessage.get(2));
     });
@@ -161,7 +161,7 @@ public class ReleaseMessageScannerTest extends AbstractUnitTest {
 
     await().untilAsserted(() -> {
       assertEquals(4, receivedMessage.size());
-      assertSame(someReleaseMessage, receivedMessage.get(0));
+      assertSame(someReleaseMessage, receivedMessage.getFirst());
       assertSame(anotherReleaseMessage, receivedMessage.get(1));
       assertSame(someMissingReleaseMessage, receivedMessage.get(2));
       assertSame(yetAnotherReleaseMessage, receivedMessage.get(3));
@@ -172,7 +172,7 @@ public class ReleaseMessageScannerTest extends AbstractUnitTest {
 
     await().untilAsserted(() -> {
       assertEquals(5, receivedMessage.size());
-      assertSame(someReleaseMessage, receivedMessage.get(0));
+      assertSame(someReleaseMessage, receivedMessage.getFirst());
       assertSame(anotherReleaseMessage, receivedMessage.get(1));
       assertSame(someMissingReleaseMessage, receivedMessage.get(2));
       assertSame(yetAnotherReleaseMessage, receivedMessage.get(3));

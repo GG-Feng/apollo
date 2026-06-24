@@ -63,7 +63,7 @@ public class ReleaseHistoryService {
     PageDTO<ReleaseHistoryDTO> pageDTO =
         releaseHistoryAPI.findByReleaseIdAndOperation(env, releaseId, operation, 0, 1);
     if (pageDTO != null && pageDTO.hasContent()) {
-      ReleaseHistoryDTO releaseHistory = pageDTO.getContent().get(0);
+      ReleaseHistoryDTO releaseHistory = pageDTO.getContent().getFirst();
       ReleaseDTO release = releaseService.findReleaseById(env, releaseHistory.getReleaseId());
       return transformReleaseHistoryDTO2BO(releaseHistory, release);
     }
@@ -76,7 +76,7 @@ public class ReleaseHistoryService {
     PageDTO<ReleaseHistoryDTO> pageDTO = releaseHistoryAPI.findByPreviousReleaseIdAndOperation(env,
         previousReleaseId, operation, 0, 1);
     if (pageDTO != null && pageDTO.hasContent()) {
-      ReleaseHistoryDTO releaseHistory = pageDTO.getContent().get(0);
+      ReleaseHistoryDTO releaseHistory = pageDTO.getContent().getFirst();
       ReleaseDTO release = releaseService.findReleaseById(env, releaseHistory.getReleaseId());
       return transformReleaseHistoryDTO2BO(releaseHistory, release);
     }

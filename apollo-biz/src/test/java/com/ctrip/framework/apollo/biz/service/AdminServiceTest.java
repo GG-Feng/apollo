@@ -68,11 +68,11 @@ public class AdminServiceTest extends AbstractIntegrationTest {
 
     List<Cluster> clusters = clusterService.findParentClusters(app.getAppId());
     Assert.assertEquals(1, clusters.size());
-    Assert.assertEquals(ConfigConsts.CLUSTER_NAME_DEFAULT, clusters.get(0).getName());
+    Assert.assertEquals(ConfigConsts.CLUSTER_NAME_DEFAULT, clusters.getFirst().getName());
 
-    List<Namespace> namespaces = namespaceService.findNamespaces(appId, clusters.get(0).getName());
+    List<Namespace> namespaces = namespaceService.findNamespaces(appId, clusters.getFirst().getName());
     Assert.assertEquals(1, namespaces.size());
-    Assert.assertEquals(ConfigConsts.NAMESPACE_APPLICATION, namespaces.get(0).getNamespaceName());
+    Assert.assertEquals(ConfigConsts.NAMESPACE_APPLICATION, namespaces.getFirst().getNamespaceName());
 
     List<Audit> audits = auditService.findByOwner(owner);
     Assert.assertEquals(4, audits.size());

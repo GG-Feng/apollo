@@ -176,7 +176,7 @@ public class ReleaseHistoryService {
     if (releaseHistoryPage.isEmpty()) {
       return Optional.empty();
     }
-    return Optional.of(releaseHistoryPage.getContent().get(0).getId());
+    return Optional.of(releaseHistoryPage.getContent().getFirst().getId());
   }
 
   private void cleanReleaseHistory(ReleaseHistory cleanRelease) {
@@ -192,7 +192,7 @@ public class ReleaseHistoryService {
     }
 
     Optional<Long> maxId = this.releaseHistoryRetentionMaxId(cleanRelease, retentionLimit);
-    if (!maxId.isPresent()) {
+    if (maxId.isEmpty()) {
       return;
     }
 

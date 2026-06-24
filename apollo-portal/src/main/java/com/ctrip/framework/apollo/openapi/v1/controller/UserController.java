@@ -107,11 +107,11 @@ public class UserController implements UserManagementApi {
       throw new BadRequestException(pwdCheckRes.getMessage());
     }
 
-    if (userService instanceof SpringSecurityUserService) {
+    if (userService instanceof SpringSecurityUserService service) {
       if (Boolean.TRUE.equals(isCreate)) {
-        ((SpringSecurityUserService) userService).create(user);
+        service.create(user);
       } else {
-        ((SpringSecurityUserService) userService).update(user);
+        service.update(user);
       }
     } else {
       throw new UnsupportedOperationException("Create or update user operation is unsupported");
@@ -126,8 +126,8 @@ public class UserController implements UserManagementApi {
       throw new AccessDeniedException("Change user enabled operation is forbidden");
     }
     UserPO user = OpenApiModelConverters.toUserPO(openUserDTO);
-    if (userService instanceof SpringSecurityUserService) {
-      ((SpringSecurityUserService) userService).changeEnabled(user);
+    if (userService instanceof SpringSecurityUserService service) {
+      service.changeEnabled(user);
     } else {
       throw new UnsupportedOperationException("change user enabled is unsupported");
     }

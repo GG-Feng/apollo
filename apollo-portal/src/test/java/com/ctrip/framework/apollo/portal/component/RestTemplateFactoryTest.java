@@ -89,7 +89,7 @@ public class RestTemplateFactoryTest {
     ConnectionConfig connectionConfig = ReflectionTestUtils.invokeMethod(connectionManager,
         "resolveConnectionConfig", new HttpRoute(new HttpHost("http", "localhost", 80)));
 
-    assertSame(apolloAuditHttpInterceptor, restTemplate.getInterceptors().get(0));
+    assertSame(apolloAuditHttpInterceptor, restTemplate.getInterceptors().getFirst());
     assertEquals(3_000, connectionConfig.getConnectTimeout().toMilliseconds());
     assertEquals(60_000, connectionConfig.getTimeToLive().toMilliseconds());
     assertEquals(10_000, requestConfig.getResponseTimeout().toMilliseconds());

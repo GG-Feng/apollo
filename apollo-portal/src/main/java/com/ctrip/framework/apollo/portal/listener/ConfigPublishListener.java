@@ -168,22 +168,13 @@ public class ConfigPublishListener {
     }
 
     private Email buildEmail(Env env, ReleaseHistoryBO releaseHistory, int operation) {
-      switch (operation) {
-        case ReleaseOperation.GRAY_RELEASE: {
-          return grayPublishEmailBuilder.build(env, releaseHistory);
-        }
-        case ReleaseOperation.NORMAL_RELEASE: {
-          return normalPublishEmailBuilder.build(env, releaseHistory);
-        }
-        case ReleaseOperation.ROLLBACK: {
-          return rollbackEmailBuilder.build(env, releaseHistory);
-        }
-        case ReleaseOperation.GRAY_RELEASE_MERGE_TO_MASTER: {
-          return mergeEmailBuilder.build(env, releaseHistory);
-        }
-        default:
-          return null;
-      }
+      return switch (operation) {
+        case ReleaseOperation.GRAY_RELEASE -> grayPublishEmailBuilder.build(env, releaseHistory);
+        case ReleaseOperation.NORMAL_RELEASE -> normalPublishEmailBuilder.build(env, releaseHistory);
+        case ReleaseOperation.ROLLBACK -> rollbackEmailBuilder.build(env, releaseHistory);
+        case ReleaseOperation.GRAY_RELEASE_MERGE_TO_MASTER -> mergeEmailBuilder.build(env, releaseHistory);
+        default -> null;
+      };
     }
   }
 

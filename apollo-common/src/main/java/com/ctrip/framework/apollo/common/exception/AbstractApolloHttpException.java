@@ -19,8 +19,11 @@ package com.ctrip.framework.apollo.common.exception;
 import com.google.common.base.Strings;
 import org.springframework.http.HttpStatus;
 
+import java.io.Serial;
+
 public abstract class AbstractApolloHttpException extends RuntimeException {
 
+  @Serial
   private static final long serialVersionUID = -1713129594004951820L;
 
   protected HttpStatus httpStatus;

@@ -140,7 +140,7 @@ public class ReleaseServiceTest extends AbstractUnitTest {
     long releaseId1 = 1;
     long releaseId3 = 3;
     when(releaseRepository.findById(releaseId1)).thenReturn(Optional.of(releaseList.get(2)));
-    when(releaseRepository.findById(releaseId3)).thenReturn(Optional.of(releaseList.get(0)));
+    when(releaseRepository.findById(releaseId3)).thenReturn(Optional.of(releaseList.getFirst()));
     when(releaseRepository
         .findByAppIdAndClusterNameAndNamespaceNameAndIsAbandonedFalseAndIdBetweenOrderByIdDesc(
             appId, clusterName, namespaceName, releaseId1, releaseId3))
@@ -149,10 +149,10 @@ public class ReleaseServiceTest extends AbstractUnitTest {
     releaseService.rollbackTo(releaseId3, releaseId1, user);
 
     verify(releaseRepository).saveAll(releaseList);
-    Assert.assertTrue(releaseList.get(0).isAbandoned());
+    Assert.assertTrue(releaseList.getFirst().isAbandoned());
     Assert.assertTrue(releaseList.get(1).isAbandoned());
     Assert.assertFalse(releaseList.get(2).isAbandoned());
-    Assert.assertEquals(user, releaseList.get(0).getDataChangeLastModifiedBy());
+    Assert.assertEquals(user, releaseList.getFirst().getDataChangeLastModifiedBy());
     Assert.assertEquals(user, releaseList.get(1).getDataChangeLastModifiedBy());
   }
 

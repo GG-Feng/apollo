@@ -61,8 +61,8 @@ public class OnProfileCondition implements Condition {
 
     if (values != null) {
       for (Object value : values) {
-        if (value instanceof String[]) {
-          Collections.addAll(profiles, (String[]) value);
+        if (value instanceof String[] strings) {
+          Collections.addAll(profiles, strings);
         } else {
           profiles.add((String) value);
         }

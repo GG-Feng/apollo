@@ -77,8 +77,8 @@ public class ConfigChangeContentBuilderTest {
     ConfigChangeContentBuilder contentBuilder =
         ConfigChangeContentBuilder.convertJsonString(configString);
     assertNotNull(contentBuilder.getCreateItems());
-    assertNotNull(contentBuilder.getUpdateItems().get(0).oldItem);
-    assertNotNull(contentBuilder.getUpdateItems().get(0).newItem);
+    assertNotNull(contentBuilder.getUpdateItems().getFirst().oldItem);
+    assertNotNull(contentBuilder.getUpdateItems().getFirst().newItem);
     assertNotNull(contentBuilder.getDeleteItems());
   }
 

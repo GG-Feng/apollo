@@ -205,8 +205,8 @@ public class AppController {
       try {
         appService.load(env, appId);
       } catch (Exception e) {
-        if (e instanceof HttpClientErrorException
-            && ((HttpClientErrorException) e).getStatusCode() == HttpStatus.NOT_FOUND) {
+        if (e instanceof HttpClientErrorException exception
+            && exception.getStatusCode() == HttpStatus.NOT_FOUND) {
           response.addResponseEntity(RichResponseEntity.ok(env.toString()));
         } else {
           response.addResponseEntity(RichResponseEntity.error(HttpStatus.INTERNAL_SERVER_ERROR,

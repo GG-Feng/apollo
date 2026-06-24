@@ -39,7 +39,7 @@ public class FileTextResolver implements ConfigTextResolver {
     if (CollectionUtils.isEmpty(baseItems)) {
       changeSets.addCreateItem(createItem(namespaceId, 0, configText));
     } else {
-      ItemDTO beforeItem = baseItems.get(0);
+      ItemDTO beforeItem = baseItems.getFirst();
       if (!configText.equals(beforeItem.getValue())) {// update
         changeSets.addUpdateItem(createItem(namespaceId, beforeItem.getId(), configText));
       }

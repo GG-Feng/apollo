@@ -232,8 +232,8 @@ public class ApolloOpenApiJavaClientCompatibilityTest {
         .thenReturn(Collections.singletonList(envCluster));
     List<OpenEnvClusterDTO> envClusters = client.getEnvClusterInfo(APP_ID);
     assertThat(envClusters).hasSize(1);
-    assertThat(envClusters.get(0).getEnv()).isEqualTo(ENV);
-    assertThat(envClusters.get(0).getClusters()).containsExactly(CLUSTER);
+    assertThat(envClusters.getFirst().getEnv()).isEqualTo(ENV);
+    assertThat(envClusters.getFirst().getClusters()).containsExactly(CLUSTER);
     verify(appOpenApiService).getEnvClusters(APP_ID);
 
     com.ctrip.framework.apollo.openapi.model.OpenOrganizationDto organization =

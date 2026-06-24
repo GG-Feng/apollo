@@ -89,7 +89,7 @@ public class ConsumerAuditUtilTest {
 
     assertEquals(1, audits.size());
 
-    ConsumerAudit audit = audits.get(0);
+    ConsumerAudit audit = audits.getFirst();
 
     assertEquals(String.format("%s?%s", someUri, someQuery), audit.getUri());
     assertEquals(someMethod, audit.getMethod());

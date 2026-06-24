@@ -109,7 +109,7 @@ public class UserTokenOpenApiControllerTest {
     assertFalse(body.getAllEnvs());
     assertEquals(Collections.singleton("DEV"), body.getEnvs());
     assertFalse(body.getAllNamespaces());
-    OpenUserTokenNamespaceScope openNamespace = body.getNamespaces().get(0);
+    OpenUserTokenNamespaceScope openNamespace = body.getNamespaces().getFirst();
     assertEquals(namespace.getAppId(), openNamespace.getAppId());
     assertEquals(namespace.getEnv(), openNamespace.getEnv());
     assertEquals(namespace.getClusterName(), openNamespace.getClusterName());

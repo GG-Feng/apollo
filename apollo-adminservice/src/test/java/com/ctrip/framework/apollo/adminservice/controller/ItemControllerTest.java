@@ -82,7 +82,7 @@ public class ItemControllerTest extends AbstractControllerTest {
             cluster.getName(), namespace.getNamespaceName(), Pageable.ofSize(10));
     Assert.assertEquals(1, commitList.size());
 
-    Commit commit = commitList.get(0);
+    Commit commit = commitList.getFirst();
     Assert.assertTrue(commit.getChangeSets().contains(itemKey));
     Assert.assertTrue(commit.getChangeSets().contains(itemValue));
   }
@@ -105,7 +105,7 @@ public class ItemControllerTest extends AbstractControllerTest {
     String itemKey = "test-key";
     String itemValue = "test-value-updated";
 
-    long itemId = itemRepository.findByKey(itemKey, Pageable.ofSize(1)).getContent().get(0).getId();
+    long itemId = itemRepository.findByKey(itemKey, Pageable.ofSize(1)).getContent().getFirst().getId();
     ItemDTO item = new ItemDTO(itemKey, itemValue, "", 1);
     item.setDataChangeLastModifiedBy("apollo");
 
@@ -143,7 +143,7 @@ public class ItemControllerTest extends AbstractControllerTest {
 
     String itemKey = "test-key";
 
-    long itemId = itemRepository.findByKey(itemKey, Pageable.ofSize(1)).getContent().get(0).getId();
+    long itemId = itemRepository.findByKey(itemKey, Pageable.ofSize(1)).getContent().getFirst().getId();
 
     String deleteUrl = url("/items/{itemId}?operator=apollo");
     restTemplate.delete(deleteUrl, itemId);

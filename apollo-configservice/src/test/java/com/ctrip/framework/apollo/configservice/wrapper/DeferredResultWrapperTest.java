@@ -36,6 +36,6 @@ public class DeferredResultWrapperTest {
     ResponseEntity<?> response = (ResponseEntity<?>) wrapper.getResult().getResult();
     List<ApolloConfigNotification> notifications =
         (List<ApolloConfigNotification>) response.getBody();
-    assertSame(notification, notifications.get(0));
+    assertSame(notification, notifications.getFirst());
   }
 }

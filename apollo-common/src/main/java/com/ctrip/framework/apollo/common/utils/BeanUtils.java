@@ -68,7 +68,7 @@ public class BeanUtils {
     }
     T instance;
     try {
-      instance = clazz.newInstance();
+      instance = clazz.getDeclaredConstructor().newInstance();
     } catch (Exception e) {
       throw new BeanUtilsException(e);
     }
@@ -108,7 +108,7 @@ public class BeanUtils {
       return map;
     }
     try {
-      Class<?> clazz = list.get(0).getClass();
+      Class<?> clazz = list.getFirst().getClass();
       Field field = deepFindField(clazz, key);
       if (field == null) {
         throw new IllegalArgumentException("Could not find the key");
@@ -138,7 +138,7 @@ public class BeanUtils {
       return map;
     }
     try {
-      Class<?> clazz = list.get(0).getClass();
+      Class<?> clazz = list.getFirst().getClass();
       Field field = deepFindField(clazz, key);
       if (field == null) {
         throw new IllegalArgumentException("Could not find the key");
@@ -170,7 +170,7 @@ public class BeanUtils {
       return set;
     }
     try {
-      Class<?> clazz = list.get(0).getClass();
+      Class<?> clazz = list.getFirst().getClass();
       Field field = deepFindField(clazz, key);
       if (field == null) {
         throw new IllegalArgumentException("Could not find the key");

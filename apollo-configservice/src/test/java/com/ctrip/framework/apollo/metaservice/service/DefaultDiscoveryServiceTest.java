@@ -87,7 +87,7 @@ public class DefaultDiscoveryServiceTest {
     List<ServiceDTO> serviceDTOList = defaultDiscoveryService.getServiceInstances(someServiceId);
 
     assertEquals(2, serviceDTOList.size());
-    check(someServiceInstance, serviceDTOList.get(0));
+    check(someServiceInstance, serviceDTOList.getFirst());
     check(anotherServiceInstance, serviceDTOList.get(1));
   }
 

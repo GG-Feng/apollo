@@ -114,8 +114,8 @@ public class ReleaseMessageServiceWithCacheTest {
     assertEquals(2, latestReleaseMsgGroupByMsgContent.size());
     assertEquals(3, latestReleaseMsgGroupByMsgContent.get(1).getId());
     assertEquals(anotherMsgContent, latestReleaseMsgGroupByMsgContent.get(1).getMessage());
-    assertEquals(1, latestReleaseMsgGroupByMsgContent.get(0).getId());
-    assertEquals(someMsgContent, latestReleaseMsgGroupByMsgContent.get(0).getMessage());
+    assertEquals(1, latestReleaseMsgGroupByMsgContent.getFirst().getId());
+    assertEquals(someMsgContent, latestReleaseMsgGroupByMsgContent.getFirst().getMessage());
 
   }
 
@@ -151,7 +151,7 @@ public class ReleaseMessageServiceWithCacheTest {
         .findLatestReleaseMessagesGroupByMessages(Sets.newLinkedHashSet(msgContentList));
 
     assertEquals(2, latestReleaseMsgGroupByMsgContent.size());
-    assertEquals(500, latestReleaseMsgGroupByMsgContent.get(0).getId());
+    assertEquals(500, latestReleaseMsgGroupByMsgContent.getFirst().getId());
     assertEquals(501, latestReleaseMsgGroupByMsgContent.get(1).getId());
   }
 
@@ -174,7 +174,7 @@ public class ReleaseMessageServiceWithCacheTest {
 
     assertEquals(someMessageId, latestReleaseMsg.getId());
     assertEquals(someMessageContent, latestReleaseMsg.getMessage());
-    assertEquals(latestReleaseMsg, latestReleaseMsgGroupByMsgContent.get(0));
+    assertEquals(latestReleaseMsg, latestReleaseMsgGroupByMsgContent.getFirst());
 
     long newMessageId = 2;
     ReleaseMessage newMessage = assembleReleaseMsg(newMessageId, someMessageContent);
@@ -191,7 +191,7 @@ public class ReleaseMessageServiceWithCacheTest {
 
       assertEquals(newMessageId, newLatestReleaseMsg.getId());
       assertEquals(someMessageContent, newLatestReleaseMsg.getMessage());
-      assertEquals(newLatestReleaseMsg, newLatestReleaseMsgGroupByMsgContent.get(0));
+      assertEquals(newLatestReleaseMsg, newLatestReleaseMsgGroupByMsgContent.getFirst());
     });
   }
 
@@ -214,7 +214,7 @@ public class ReleaseMessageServiceWithCacheTest {
 
     assertEquals(someMessageId, latestReleaseMsg.getId());
     assertEquals(someMessageContent, latestReleaseMsg.getMessage());
-    assertEquals(latestReleaseMsg, latestReleaseMsgGroupByMsgContent.get(0));
+    assertEquals(latestReleaseMsg, latestReleaseMsgGroupByMsgContent.getFirst());
 
     long newMessageId = 2;
     ReleaseMessage newMessage = assembleReleaseMsg(newMessageId, someMessageContent);
@@ -229,7 +229,7 @@ public class ReleaseMessageServiceWithCacheTest {
 
     assertEquals(newMessageId, newLatestReleaseMsg.getId());
     assertEquals(someMessageContent, newLatestReleaseMsg.getMessage());
-    assertEquals(newLatestReleaseMsg, newLatestReleaseMsgGroupByMsgContent.get(0));
+    assertEquals(newLatestReleaseMsg, newLatestReleaseMsgGroupByMsgContent.getFirst());
   }
 
   private ReleaseMessage assembleReleaseMsg(long id, String msgContent) {

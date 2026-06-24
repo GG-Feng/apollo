@@ -235,11 +235,11 @@ public class ConsumerService {
   }
 
   private boolean isAllowCreateApplication(Long consumerId) {
-    return isAllowCreateApplication(Collections.singletonList(consumerId)).get(0);
+    return isAllowCreateApplication(Collections.singletonList(consumerId)).getFirst();
   }
 
   private boolean isAllowManageUsers(Long consumerId) {
-    return isAllowManageUsers(Collections.singletonList(consumerId)).get(0);
+    return isAllowManageUsers(Collections.singletonList(consumerId)).getFirst();
   }
 
   private Integer getRateLimit(Long consumerId) {
@@ -247,7 +247,7 @@ public class ConsumerService {
     if (CollectionUtils.isEmpty(list)) {
       return 0;
     }
-    return list.get(0);
+    return list.getFirst();
   }
 
   private List<Boolean> isAllowCreateApplication(List<Long> consumerIdList) {

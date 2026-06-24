@@ -68,8 +68,8 @@ class DatabaseDiscoveryClientImplTest {
 
     List<ServiceInstance> serviceInstances = discoveryClient.getInstances(serviceName);
     assertEquals(1, serviceInstances.size());
-    assertEquals(serviceName, serviceInstances.get(0).getServiceName());
-    assertEquals("1", serviceInstances.get(0).getCluster());
+    assertEquals(serviceName, serviceInstances.getFirst().getServiceName());
+    assertEquals("1", serviceInstances.getFirst().getCluster());
   }
 
   @Test
@@ -89,8 +89,8 @@ class DatabaseDiscoveryClientImplTest {
 
     List<ServiceInstance> serviceInstances = discoveryClient.getInstances(serviceName);
     assertEquals(1, serviceInstances.size());
-    assertEquals(serviceName, serviceInstances.get(0).getServiceName());
-    assertEquals("http://localhost:8081/", serviceInstances.get(0).getUri().toString());
-    assertEquals("1", serviceInstances.get(0).getCluster());
+    assertEquals(serviceName, serviceInstances.getFirst().getServiceName());
+    assertEquals("http://localhost:8081/", serviceInstances.getFirst().getUri().toString());
+    assertEquals("1", serviceInstances.getFirst().getCluster());
   }
 }

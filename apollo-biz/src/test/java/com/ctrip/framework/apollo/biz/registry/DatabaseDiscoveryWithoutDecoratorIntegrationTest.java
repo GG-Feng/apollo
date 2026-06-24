@@ -77,7 +77,7 @@ public class DatabaseDiscoveryWithoutDecoratorIntegrationTest extends AbstractIn
     // find it
     List<ServiceInstance> serviceInstances = this.discoveryClient.getInstances(serviceName);
     assertEquals(1, serviceInstances.size());
-    ServiceInstance actual = serviceInstances.get(0);
+    ServiceInstance actual = serviceInstances.getFirst();
     assertEquals(serviceName, actual.getServiceName());
     assertEquals(uri, actual.getUri().toString());
     assertEquals(cluster, actual.getCluster());
@@ -146,7 +146,7 @@ public class DatabaseDiscoveryWithoutDecoratorIntegrationTest extends AbstractIn
 
     assertEquals(1, this.discoveryClient.getInstances(serviceName).size());
     assertEquals("http://192.168.1.20:8080/",
-        this.discoveryClient.getInstances(serviceName).get(0).getUri().toString());
+        this.discoveryClient.getInstances(serviceName).getFirst().getUri().toString());
   }
 
   /**

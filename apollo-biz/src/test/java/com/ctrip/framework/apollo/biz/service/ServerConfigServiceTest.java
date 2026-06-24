@@ -51,9 +51,9 @@ public class ServerConfigServiceTest extends AbstractIntegrationTest {
 
     List<ServerConfig> serverConfigs = serverConfigService.findAll();
     assertThat(serverConfigs).isNotNull();
-    assertThat(serverConfigs.get(0).getValue()).isEqualTo("kl");
-    assertThat(serverConfigs.get(0).getCluster()).isEqualTo("default");
-    assertThat(serverConfigs.get(0).getKey()).isEqualTo("name");
+    assertThat(serverConfigs.getFirst().getValue()).isEqualTo("kl");
+    assertThat(serverConfigs.getFirst().getCluster()).isEqualTo("default");
+    assertThat(serverConfigs.getFirst().getKey()).isEqualTo("name");
 
 
     serverConfig.setValue("kl2");
@@ -62,8 +62,8 @@ public class ServerConfigServiceTest extends AbstractIntegrationTest {
     serverConfigs = serverConfigService.findAll();
     assertThat(serverConfigs).isNotNull();
     assertThat(serverConfigs.size()).isEqualTo(1);
-    assertThat(serverConfigs.get(0).getValue()).isEqualTo("kl2");
-    assertThat(serverConfigs.get(0).getKey()).isEqualTo("name");
+    assertThat(serverConfigs.getFirst().getValue()).isEqualTo("kl2");
+    assertThat(serverConfigs.getFirst().getKey()).isEqualTo("name");
 
     serverConfig = new ServerConfig();
     serverConfig.setKey("name2");

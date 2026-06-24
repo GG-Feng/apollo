@@ -362,7 +362,7 @@ class PortalConfigTest {
     List<Env> envs = portalConfig.portalSupportedEnvs();
 
     assertThat(envs).hasSize(3);
-    assertThat(envs.get(0).getName()).isEqualTo("FAT");
+    assertThat(envs.getFirst().getName()).isEqualTo("FAT");
     assertThat(envs.get(1).getName()).isEqualTo("UAT");
     assertThat(envs.get(2).getName()).isEqualTo("PRO");
   }
@@ -376,7 +376,7 @@ class PortalConfigTest {
     List<Env> envs = portalConfig.portalSupportedEnvs();
 
     assertThat(envs).hasSize(3);
-    assertThat(envs.get(0).getName()).isEqualTo("FAT");
+    assertThat(envs.getFirst().getName()).isEqualTo("FAT");
     assertThat(envs.get(1).getName()).isEqualTo("UAT");
     assertThat(envs.get(2).getName()).isEqualTo("PRO");
   }
@@ -390,7 +390,7 @@ class PortalConfigTest {
     List<Env> envs = portalConfig.portalSupportedEnvs();
 
     assertThat(envs).hasSize(3);
-    assertThat(envs.get(0).getName()).isEqualTo("FAT");
+    assertThat(envs.getFirst().getName()).isEqualTo("FAT");
     assertThat(envs.get(1).getName()).isEqualTo("UAT");
     assertThat(envs.get(2).getName()).isEqualTo("PRO");
   }

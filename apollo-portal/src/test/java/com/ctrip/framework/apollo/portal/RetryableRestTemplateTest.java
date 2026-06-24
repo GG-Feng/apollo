@@ -278,7 +278,7 @@ public class RetryableRestTemplateTest extends AbstractUnitTest {
     assertSame(request, entity.getBody());
     assertEquals(1, headers.size());
     assertEquals(1, headerValue.size());
-    assertEquals(someToken, headerValue.get(0));
+    assertEquals(someToken, headerValue.getFirst());
   }
 
   @Test
@@ -376,8 +376,8 @@ public class RetryableRestTemplateTest extends AbstractUnitTest {
 
     assertSame(request, entity.getBody());
     assertEquals(2, headers.size());
-    assertEquals(originalValue, headers.get(originalHeader).get(0));
-    assertEquals(someToken, headers.get(HttpHeaders.AUTHORIZATION).get(0));
+    assertEquals(originalValue, headers.get(originalHeader).getFirst());
+    assertEquals(someToken, headers.get(HttpHeaders.AUTHORIZATION).getFirst());
   }
 
   @Test
@@ -431,7 +431,7 @@ public class RetryableRestTemplateTest extends AbstractUnitTest {
 
     assertEquals(1, headers.size());
     assertEquals(1, headerValue.size());
-    assertEquals(someToken, headerValue.get(0));
+    assertEquals(someToken, headerValue.getFirst());
   }
 
   @Test

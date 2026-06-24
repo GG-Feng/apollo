@@ -61,8 +61,8 @@ public class AccessKeyRepositoryTest extends AbstractIntegrationTest {
     List<AccessKey> accessKeyList = accessKeyRepository.findByAppId(appId);
 
     assertThat(accessKeyList).hasSize(1);
-    assertThat(accessKeyList.get(0).getAppId()).isEqualTo(appId);
-    assertThat(accessKeyList.get(0).getSecret()).isEqualTo("someSecret");
+    assertThat(accessKeyList.getFirst().getAppId()).isEqualTo(appId);
+    assertThat(accessKeyList.getFirst().getSecret()).isEqualTo("someSecret");
   }
 
   @Test
@@ -78,8 +78,8 @@ public class AccessKeyRepositoryTest extends AbstractIntegrationTest {
             date);
 
     assertThat(accessKeyList).hasSize(2);
-    assertThat(accessKeyList.get(0).getAppId()).isEqualTo("100004458");
-    assertThat(accessKeyList.get(0).getSecret()).isEqualTo("4003c4d7783443dc9870932bebf3b7fe");
+    assertThat(accessKeyList.getFirst().getAppId()).isEqualTo("100004458");
+    assertThat(accessKeyList.getFirst().getSecret()).isEqualTo("4003c4d7783443dc9870932bebf3b7fe");
     assertThat(accessKeyList.get(1).getAppId()).isEqualTo("100004458");
     assertThat(accessKeyList.get(1).getSecret()).isEqualTo("c715cbc80fc44171b43732c3119c9456");
   }
@@ -102,7 +102,7 @@ public class AccessKeyRepositoryTest extends AbstractIntegrationTest {
             dateStart, dateEnd);
 
     assertThat(accessKeyList).hasSize(1);
-    assertThat(accessKeyList.get(0).getAppId()).isEqualTo("100004458");
-    assertThat(accessKeyList.get(0).getSecret()).isEqualTo("4003c4d7783443dc9870932bebf3b7fe");
+    assertThat(accessKeyList.getFirst().getAppId()).isEqualTo("100004458");
+    assertThat(accessKeyList.getFirst().getSecret()).isEqualTo("4003c4d7783443dc9870932bebf3b7fe");
   }
 }

@@ -443,8 +443,8 @@ public class ConfigsImportService {
           // existed
           itemService.updateItem(appId, env, clusterName, namespaceName, newItem);
         } catch (Exception e) {
-          if (e instanceof HttpStatusCodeException
-              && ((HttpStatusCodeException) e).getStatusCode().equals(HttpStatus.NOT_FOUND)) {
+          if (e instanceof HttpStatusCodeException exception
+              && exception.getStatusCode().equals(HttpStatus.NOT_FOUND)) {
             // not existed
             itemService.createItem(appId, env, clusterName, namespaceName, newItem);
           } else {

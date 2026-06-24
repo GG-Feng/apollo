@@ -57,7 +57,7 @@ public class HomePageControllerTest {
     List<ServiceDTO> allServices = homePageController.listAllServices();
 
     assertEquals(2, allServices.size());
-    assertSame(someServiceDto, allServices.get(0));
+    assertSame(someServiceDto, allServices.getFirst());
     assertSame(anotherServiceDto, allServices.get(1));
   }
 }

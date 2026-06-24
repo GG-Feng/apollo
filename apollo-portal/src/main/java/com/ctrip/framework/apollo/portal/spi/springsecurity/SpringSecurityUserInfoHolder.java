@@ -56,11 +56,11 @@ public class SpringSecurityUserInfoHolder implements UserInfoHolder {
 
   private String getCurrentUsername() {
     Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-    if (principal instanceof UserDetails) {
-      return ((UserDetails) principal).getUsername();
+    if (principal instanceof UserDetails details) {
+      return details.getUsername();
     }
-    if (principal instanceof Principal) {
-      return ((Principal) principal).getName();
+    if (principal instanceof Principal principal1) {
+      return principal1.getName();
     }
     return String.valueOf(principal);
   }

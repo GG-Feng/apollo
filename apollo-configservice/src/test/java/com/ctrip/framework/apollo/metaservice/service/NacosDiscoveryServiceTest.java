@@ -69,7 +69,7 @@ public class NacosDiscoveryServiceTest {
         .thenReturn(Lists.newArrayList(someServiceInstance));
 
     List<ServiceDTO> serviceDTOList = nacosDiscoveryService.getServiceInstances(someServiceId);
-    ServiceDTO serviceDTO = serviceDTOList.get(0);
+    ServiceDTO serviceDTO = serviceDTOList.getFirst();
     assertEquals(1, serviceDTOList.size());
     assertEquals(someServiceId, serviceDTO.getAppName());
     assertEquals(someInstanceId, serviceDTO.getInstanceId());

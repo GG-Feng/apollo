@@ -76,7 +76,7 @@ public class ReleaseCreationTest extends AbstractIntegrationTest {
     Page<ReleaseHistory> releaseHistories = releaseHistoryService
         .findReleaseHistoriesByNamespace(testApp, clusterName, testNamespace, pageable);
 
-    ReleaseHistory releaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory releaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(1, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.NORMAL_RELEASE, releaseHistory.getOperation());
@@ -146,7 +146,7 @@ public class ReleaseCreationTest extends AbstractIntegrationTest {
         .findReleaseHistoriesByNamespace(testApp, parentClusterName, testNamespace, pageable);
 
     ReleaseHistory masterReleaseHistory = releaseHistories.getContent().get(1);
-    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(2, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.NORMAL_RELEASE, masterReleaseHistory.getOperation());
@@ -222,7 +222,7 @@ public class ReleaseCreationTest extends AbstractIntegrationTest {
         .findReleaseHistoriesByNamespace(testApp, parentClusterName, testNamespace, pageable);
 
     ReleaseHistory masterReleaseHistory = releaseHistories.getContent().get(1);
-    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(2, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.NORMAL_RELEASE, masterReleaseHistory.getOperation());
@@ -294,7 +294,7 @@ public class ReleaseCreationTest extends AbstractIntegrationTest {
         .findReleaseHistoriesByNamespace(testApp, parentClusterName, testNamespace, pageable);
 
     ReleaseHistory masterReleaseHistory = releaseHistories.getContent().get(1);
-    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(2, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.NORMAL_RELEASE, masterReleaseHistory.getOperation());
@@ -368,7 +368,7 @@ public class ReleaseCreationTest extends AbstractIntegrationTest {
     Page<ReleaseHistory> releaseHistories = releaseHistoryService
         .findReleaseHistoriesByNamespace(testApp, parentClusterName, testNamespace, pageable);
 
-    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(1, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.GRAY_RELEASE, branchReleaseHistory.getOperation());
@@ -442,7 +442,7 @@ public class ReleaseCreationTest extends AbstractIntegrationTest {
     Page<ReleaseHistory> releaseHistories = releaseHistoryService
         .findReleaseHistoriesByNamespace(testApp, parentClusterName, testNamespace, pageable);
 
-    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(1, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.GRAY_RELEASE, branchReleaseHistory.getOperation());
@@ -503,7 +503,7 @@ public class ReleaseCreationTest extends AbstractIntegrationTest {
         .findReleaseHistoriesByNamespace(testApp, parentClusterName, testNamespace, pageable);
 
     ReleaseHistory masterReleaseHistory = releaseHistories.getContent().get(1);
-    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().get(0);
+    ReleaseHistory branchReleaseHistory = releaseHistories.getContent().getFirst();
 
     Assert.assertEquals(2, releaseHistories.getTotalElements());
     Assert.assertEquals(ReleaseOperation.ROLLBACK, masterReleaseHistory.getOperation());

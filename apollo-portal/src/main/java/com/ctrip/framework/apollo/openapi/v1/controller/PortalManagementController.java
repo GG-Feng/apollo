@@ -636,7 +636,7 @@ public class PortalManagementController implements PortalManagementApi {
     List<String> fileNameSplit = Splitter.on(".").splitToList(namespaceName);
     String fileName = namespaceName;
     if (fileNameSplit.size() <= 1
-        || !ConfigFileFormat.isValidFormat(fileNameSplit.get(fileNameSplit.size() - 1))) {
+        || !ConfigFileFormat.isValidFormat(fileNameSplit.getLast())) {
       fileName = Joiner.on(".").join(namespaceName, ConfigFileFormat.Properties.getValue());
     }
 

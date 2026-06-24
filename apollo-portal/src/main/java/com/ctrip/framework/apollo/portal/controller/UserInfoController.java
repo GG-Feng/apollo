@@ -83,11 +83,11 @@ public class UserInfoController {
       throw new BadRequestException(pwdCheckRes.getMessage());
     }
 
-    if (userService instanceof SpringSecurityUserService) {
+    if (userService instanceof SpringSecurityUserService service) {
       if (isCreate) {
-        ((SpringSecurityUserService) userService).create(user);
+        service.create(user);
       } else {
-        ((SpringSecurityUserService) userService).update(user);
+        service.update(user);
       }
     } else {
       throw new UnsupportedOperationException("Create or update user operation is unsupported");
@@ -97,8 +97,8 @@ public class UserInfoController {
   @PreAuthorize(value = "@unifiedPermissionValidator.isSuperAdmin()")
   @PutMapping("/users/enabled")
   public void changeUserEnabled(@RequestBody UserPO user) {
-    if (userService instanceof SpringSecurityUserService) {
-      ((SpringSecurityUserService) userService).changeEnabled(user);
+    if (userService instanceof SpringSecurityUserService service) {
+      service.changeEnabled(user);
     } else {
       throw new UnsupportedOperationException("change user enabled is unsupported");
     }

@@ -194,7 +194,7 @@ public class PortalMetaDomainService {
 
       // we need to make sure the map is not empty, e.g. the first update might be failed
       if (!selectedMetaServerAddressCache.containsKey(metaServerAddresses)) {
-        selectedMetaServerAddressCache.put(metaServerAddresses, metaServers.get(0).trim());
+        selectedMetaServerAddressCache.put(metaServerAddresses, metaServers.getFirst().trim());
       }
 
       if (!serverAvailable) {

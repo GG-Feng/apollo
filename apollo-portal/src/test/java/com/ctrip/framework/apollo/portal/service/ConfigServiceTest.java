@@ -150,13 +150,13 @@ public class ConfigServiceTest extends AbstractUnitTest {
     List<ItemDiffs> itemDiffses = configService.compare(namespaceIdentifiers, sourceItems);
 
     assertEquals(1, itemDiffses.size());
-    ItemDiffs itemDiffs = itemDiffses.get(0);
+    ItemDiffs itemDiffs = itemDiffses.getFirst();
     ItemChangeSets changeSets = itemDiffs.getDiffs();
     assertEquals(0, changeSets.getUpdateItems().size());
     assertEquals(0, changeSets.getDeleteItems().size());
 
     List<ItemDTO> createItems = changeSets.getCreateItems();
-    ItemDTO createItem = createItems.get(0);
+    ItemDTO createItem = createItems.getFirst();
     assertEquals(1, createItem.getLineNum());
     assertEquals("a", createItem.getKey());
     assertEquals("b", createItem.getValue());
@@ -190,7 +190,7 @@ public class ConfigServiceTest extends AbstractUnitTest {
     List<ItemDiffs> itemDiffses = configService.compare(namespaceIdentifiers, sourceItems);
     assertEquals(1, itemDiffses.size());
 
-    ItemDiffs itemDiffs = itemDiffses.get(0);
+    ItemDiffs itemDiffs = itemDiffses.getFirst();
 
     ItemChangeSets changeSets = itemDiffs.getDiffs();
     assertEquals(0, changeSets.getDeleteItems().size());
@@ -203,14 +203,14 @@ public class ConfigServiceTest extends AbstractUnitTest {
     assertEquals(clusterName, namespaceIdentifier.getClusterName());
     assertEquals(namespaceName, namespaceIdentifier.getNamespaceName());
 
-    ItemDTO createdItem = changeSets.getCreateItems().get(0);
+    ItemDTO createdItem = changeSets.getCreateItems().getFirst();
     assertEquals("newKey", createdItem.getKey());
     assertEquals("c", createdItem.getValue());
     assertEquals("comment", createdItem.getComment());
     assertEquals(4, createdItem.getLineNum());
 
     List<ItemDTO> updateItems = changeSets.getUpdateItems();
-    ItemDTO updateItem1 = updateItems.get(0);
+    ItemDTO updateItem1 = updateItems.getFirst();
     ItemDTO updateItem2 = updateItems.get(1);
     assertEquals("c", updateItem1.getKey());
     assertEquals("newValue", updateItem1.getValue());

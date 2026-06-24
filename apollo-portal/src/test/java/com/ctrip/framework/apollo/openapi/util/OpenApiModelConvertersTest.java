@@ -59,9 +59,9 @@ public class OpenApiModelConvertersTest {
 
     assertEquals("DEV", result.getEnv());
     assertEquals(1, result.getClusters().size());
-    assertEquals("default", result.getClusters().get(0).getName());
-    assertEquals("someAppId", result.getClusters().get(0).getAppId());
-    assertEquals("default cluster", result.getClusters().get(0).getComment());
+    assertEquals("default", result.getClusters().getFirst().getName());
+    assertEquals("someAppId", result.getClusters().getFirst().getAppId());
+    assertEquals("default cluster", result.getClusters().getFirst().getComment());
   }
 
   @Test
@@ -87,9 +87,9 @@ public class OpenApiModelConvertersTest {
 
     assertEquals("DEV", result.getEnv());
     assertEquals(2, result.getClusters().size());
-    assertEquals("default", result.getClusters().get(0).getName());
-    assertEquals("someAppId", result.getClusters().get(0).getAppId());
-    assertEquals("default cluster", result.getClusters().get(0).getComment());
+    assertEquals("default", result.getClusters().getFirst().getName());
+    assertEquals("someAppId", result.getClusters().getFirst().getAppId());
+    assertEquals("default cluster", result.getClusters().getFirst().getComment());
     assertEquals("feature", result.getClusters().get(1).getName());
     assertEquals("someAppId", result.getClusters().get(1).getAppId());
     assertEquals("feature cluster", result.getClusters().get(1).getComment());
@@ -151,15 +151,15 @@ public class OpenApiModelConvertersTest {
     assertEquals("public-app", result.getExtendInfo().getParentAppId());
     assertEquals(1, result.getExtendInfo().getItemModifiedCnt());
     assertEquals(1, result.getItems().size());
-    assertNotNull(result.getItems().get(0).getExtendInfo());
-    assertEquals(100L, result.getItems().get(0).getExtendInfo().getNamespaceId());
-    assertEquals(true, result.getItems().get(0).getExtendInfo().getIsModified());
-    assertEquals(true, result.getItems().get(0).getExtendInfo().getIsNewlyAdded());
-    assertEquals(false, result.getItems().get(0).getExtendInfo().getIsDeleted());
-    assertEquals("100", result.getItems().get(0).getExtendInfo().getOldValue());
-    assertEquals("200", result.getItems().get(0).getExtendInfo().getNewValue());
-    assertEquals("Apollo", result.getItems().get(0).getDataChangeCreatedByDisplayName());
-    assertEquals("Operator", result.getItems().get(0).getDataChangeLastModifiedByDisplayName());
+    assertNotNull(result.getItems().getFirst().getExtendInfo());
+    assertEquals(100L, result.getItems().getFirst().getExtendInfo().getNamespaceId());
+    assertEquals(true, result.getItems().getFirst().getExtendInfo().getIsModified());
+    assertEquals(true, result.getItems().getFirst().getExtendInfo().getIsNewlyAdded());
+    assertEquals(false, result.getItems().getFirst().getExtendInfo().getIsDeleted());
+    assertEquals("100", result.getItems().getFirst().getExtendInfo().getOldValue());
+    assertEquals("200", result.getItems().getFirst().getExtendInfo().getNewValue());
+    assertEquals("Apollo", result.getItems().getFirst().getDataChangeCreatedByDisplayName());
+    assertEquals("Operator", result.getItems().getFirst().getDataChangeLastModifiedByDisplayName());
   }
 
   @Test
@@ -247,10 +247,10 @@ public class OpenApiModelConvertersTest {
     OpenReleaseDiffDTO result = OpenApiModelConverters.fromReleaseCompareResult(compareResult);
 
     assertEquals(2, result.getChanges().size());
-    assertEquals("MODIFIED", result.getChanges().get(0).getChangeType());
-    assertEquals("timeout", result.getChanges().get(0).getKey());
-    assertEquals("100", result.getChanges().get(0).getOldValue());
-    assertEquals("200", result.getChanges().get(0).getNewValue());
+    assertEquals("MODIFIED", result.getChanges().getFirst().getChangeType());
+    assertEquals("timeout", result.getChanges().getFirst().getKey());
+    assertEquals("100", result.getChanges().getFirst().getOldValue());
+    assertEquals("200", result.getChanges().getFirst().getNewValue());
     assertEquals("ADDED", result.getChanges().get(1).getChangeType());
     assertEquals("enabled", result.getChanges().get(1).getKey());
     assertEquals("", result.getChanges().get(1).getOldValue());
@@ -274,8 +274,8 @@ public class OpenApiModelConvertersTest {
     assertEquals(10, result.getSize());
     assertEquals(21L, result.getTotal());
     assertEquals(1, result.getInstances().size());
-    assertEquals("client-app", result.getInstances().get(0).getAppId());
-    assertEquals("10.0.0.1", result.getInstances().get(0).getIp());
+    assertEquals("client-app", result.getInstances().getFirst().getAppId());
+    assertEquals("10.0.0.1", result.getInstances().getFirst().getIp());
   }
 
   private ClusterDTO createCluster(String name, String appId, String comment) {

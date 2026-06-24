@@ -109,7 +109,7 @@ public class GrayReleaseRulesHolder implements ReleaseMessageListener, Initializ
     if (CollectionUtils.isEmpty(keys)) {
       return;
     }
-    String appId = keys.get(0);
+    String appId = keys.getFirst();
     String cluster = keys.get(1);
     String namespace = keys.get(2);
 

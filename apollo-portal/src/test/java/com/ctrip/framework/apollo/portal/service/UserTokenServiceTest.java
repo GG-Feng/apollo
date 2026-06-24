@@ -255,11 +255,11 @@ class UserTokenServiceTest {
     List<UserTokenInfo> tokens = userTokenService.findUserTokensForAdmin(" ali ", "active");
 
     assertEquals(1, tokens.size());
-    assertEquals("alice", tokens.get(0).getUserId());
-    assertEquals(UserTokenService.TOKEN_STATUS_ACTIVE, tokens.get(0).getStatus());
-    assertEquals("127.0.0.1", tokens.get(0).getLastUsedIp());
-    assertEquals("agent", tokens.get(0).getLastUsedUserAgent());
-    assertNull(tokens.get(0).getTokenValue());
+    assertEquals("alice", tokens.getFirst().getUserId());
+    assertEquals(UserTokenService.TOKEN_STATUS_ACTIVE, tokens.getFirst().getStatus());
+    assertEquals("127.0.0.1", tokens.getFirst().getLastUsedIp());
+    assertEquals("agent", tokens.getFirst().getLastUsedUserAgent());
+    assertNull(tokens.getFirst().getTokenValue());
   }
 
   @Test
@@ -274,9 +274,9 @@ class UserTokenServiceTest {
     List<UserTokenInfo> tokens = userTokenService.findUserTokensForAdmin(null, "revoked");
 
     assertEquals(1, tokens.size());
-    assertEquals("bob", tokens.get(0).getUserId());
-    assertEquals(UserTokenService.TOKEN_STATUS_REVOKED, tokens.get(0).getStatus());
-    assertEquals("root", tokens.get(0).getRevokedBy());
+    assertEquals("bob", tokens.getFirst().getUserId());
+    assertEquals(UserTokenService.TOKEN_STATUS_REVOKED, tokens.getFirst().getStatus());
+    assertEquals("root", tokens.getFirst().getRevokedBy());
   }
 
   @Test

@@ -154,9 +154,9 @@ public class DefaultIncrementalSyncServiceTest {
         newReleaseKey, latestConfig, someReleaseKey, clientSideConfigurations);
 
     assertEquals(1, result.size());
-    assertEquals(key2, result.get(0).getKey());
-    assertEquals(value2, result.get(0).getNewValue());
-    assertEquals("ADDED", result.get(0).getConfigurationChangeType());
+    assertEquals(key2, result.getFirst().getKey());
+    assertEquals(value2, result.getFirst().getNewValue());
+    assertEquals("ADDED", result.getFirst().getConfigurationChangeType());
   }
 
   @Test
@@ -170,9 +170,9 @@ public class DefaultIncrementalSyncServiceTest {
         .getConfigurationChanges(newReleaseKey, null, someReleaseKey, clientSideConfigurations);
 
     assertEquals(1, result.size());
-    assertEquals(key1, result.get(0).getKey());
-    assertEquals(null, result.get(0).getNewValue());
-    assertEquals("DELETED", result.get(0).getConfigurationChangeType());
+    assertEquals(key1, result.getFirst().getKey());
+    assertEquals(null, result.getFirst().getNewValue());
+    assertEquals("DELETED", result.getFirst().getConfigurationChangeType());
   }
 
   @Test
@@ -187,9 +187,9 @@ public class DefaultIncrementalSyncServiceTest {
 
 
     assertEquals(1, result.size());
-    assertEquals(key1, result.get(0).getKey());
-    assertEquals(value1, result.get(0).getNewValue());
-    assertEquals("ADDED", result.get(0).getConfigurationChangeType());
+    assertEquals(key1, result.getFirst().getKey());
+    assertEquals(value1, result.getFirst().getNewValue());
+    assertEquals("ADDED", result.getFirst().getConfigurationChangeType());
   }
 
   @Test
@@ -206,9 +206,9 @@ public class DefaultIncrementalSyncServiceTest {
         newReleaseKey, latestConfig, someReleaseKey, clientSideConfigurations);
 
     assertEquals(1, result.size());
-    assertEquals(key1, result.get(0).getKey());
-    assertEquals(anotherValue1, result.get(0).getNewValue());
-    assertEquals("MODIFIED", result.get(0).getConfigurationChangeType());
+    assertEquals(key1, result.getFirst().getKey());
+    assertEquals(anotherValue1, result.getFirst().getNewValue());
+    assertEquals("MODIFIED", result.getFirst().getConfigurationChangeType());
   }
 
   @Test
@@ -223,9 +223,9 @@ public class DefaultIncrementalSyncServiceTest {
         newReleaseKey, latestConfig, someReleaseKey, clientSideConfigurations);
 
     assertEquals(1, result.size());
-    assertEquals(key1, result.get(0).getKey());
-    assertEquals(null, result.get(0).getNewValue());
-    assertEquals("DELETED", result.get(0).getConfigurationChangeType());
+    assertEquals(key1, result.getFirst().getKey());
+    assertEquals(null, result.getFirst().getNewValue());
+    assertEquals("DELETED", result.getFirst().getConfigurationChangeType());
   }
 
 

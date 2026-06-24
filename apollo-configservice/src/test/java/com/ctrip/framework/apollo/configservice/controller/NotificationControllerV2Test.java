@@ -248,10 +248,10 @@ public class NotificationControllerV2Test {
 
     assertEquals(HttpStatus.OK, result.getStatusCode());
     assertEquals(1, notifications.size());
-    assertEquals(somePublicNamespace, notifications.get(0).getNamespaceName());
-    assertEquals(notificationId, notifications.get(0).getNotificationId());
+    assertEquals(somePublicNamespace, notifications.getFirst().getNamespaceName());
+    assertEquals(notificationId, notifications.getFirst().getNotificationId());
 
-    ApolloNotificationMessages notificationMessages = notifications.get(0).getMessages();
+    ApolloNotificationMessages notificationMessages = notifications.getFirst().getMessages();
     assertEquals(2, notificationMessages.getDetails().size());
     assertEquals(notificationId, notificationMessages.get(anotherWatchKey).longValue());
     assertEquals(yetAnotherNotificationId,
@@ -291,7 +291,7 @@ public class NotificationControllerV2Test {
     List<ApolloConfigNotification> notifications = getNotifications(response);
 
     assertEquals(1, notifications.size());
-    ApolloConfigNotification notification = notifications.get(0);
+    ApolloConfigNotification notification = notifications.getFirst();
     assertEquals(HttpStatus.OK, response.getStatusCode());
     assertEquals(somePublicNamespace, notification.getNamespaceName());
     assertEquals(someId, notification.getNotificationId());
@@ -371,7 +371,7 @@ public class NotificationControllerV2Test {
     List<ApolloConfigNotification> notifications = getNotifications(response);
 
     assertEquals(1, notifications.size());
-    ApolloConfigNotification notification = notifications.get(0);
+    ApolloConfigNotification notification = notifications.getFirst();
     assertEquals(defaultNamespace, notification.getNamespaceName());
     assertEquals(someId, notification.getNotificationId());
   }
@@ -414,7 +414,7 @@ public class NotificationControllerV2Test {
     List<ApolloConfigNotification> notifications = getNotifications(response);
 
     assertEquals(1, notifications.size());
-    ApolloConfigNotification notification = notifications.get(0);
+    ApolloConfigNotification notification = notifications.getFirst();
     assertEquals(HttpStatus.OK, response.getStatusCode());
     assertEquals(namespaceWithIncorrectCase, notification.getNamespaceName());
     assertEquals(someId, notification.getNotificationId());
@@ -467,9 +467,9 @@ public class NotificationControllerV2Test {
     ResponseEntity<?> response = (ResponseEntity<?>) deferredResult.getResult();
     ResponseEntity<?> anotherResponse = (ResponseEntity<?>) anotherDeferredResult.getResult();
 
-    assertEquals(namespaceWithIncorrectCase, getNotifications(response).get(0).getNamespaceName());
+    assertEquals(namespaceWithIncorrectCase, getNotifications(response).getFirst().getNamespaceName());
     assertEquals(anotherNamespaceWithIncorrectCase,
-        getNotifications(anotherResponse).get(0).getNamespaceName());
+        getNotifications(anotherResponse).getFirst().getNamespaceName());
   }
 
   private String transformApolloConfigNotificationsToString(String namespace, long notificationId) {
@@ -509,9 +509,9 @@ public class NotificationControllerV2Test {
 
   private List<ApolloConfigNotification> getNotifications(ResponseEntity<?> response) {
     Object body = response.getBody();
-    if (body instanceof String) {
+    if (body instanceof String string) {
       Type notificationsType = new TypeToken<List<ApolloConfigNotification>>() {}.getType();
-      return gson.fromJson((String) body, notificationsType);
+      return gson.fromJson(string, notificationsType);
     }
     return (List<ApolloConfigNotification>) body;
   }

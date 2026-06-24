@@ -34,7 +34,7 @@ public final class WebUtils {
   public static String tryToGetClientIp(HttpServletRequest request) {
     String forwardedFor = request.getHeader("X-FORWARDED-FOR");
     if (!Strings.isNullOrEmpty(forwardedFor)) {
-      return X_FORWARDED_FOR_SPLITTER.splitToList(forwardedFor).get(0);
+      return X_FORWARDED_FOR_SPLITTER.splitToList(forwardedFor).getFirst();
     }
     return request.getRemoteAddr();
   }

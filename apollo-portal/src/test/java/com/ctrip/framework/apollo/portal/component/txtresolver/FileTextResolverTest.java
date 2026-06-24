@@ -43,7 +43,7 @@ public class FileTextResolverTest extends AbstractUnitTest {
     Assert.assertEquals(0, changeSets.getUpdateItems().size());
     Assert.assertEquals(0, changeSets.getDeleteItems().size());
 
-    ItemDTO createdItem = changeSets.getCreateItems().get(0);
+    ItemDTO createdItem = changeSets.getCreateItems().getFirst();
     Assert.assertEquals(CONFIG_TEXT, createdItem.getValue());
 
   }
@@ -62,7 +62,7 @@ public class FileTextResolverTest extends AbstractUnitTest {
     Assert.assertEquals(1, changeSets.getUpdateItems().size());
     Assert.assertEquals(0, changeSets.getDeleteItems().size());
 
-    ItemDTO updatedItem = changeSets.getUpdateItems().get(0);
+    ItemDTO updatedItem = changeSets.getUpdateItems().getFirst();
     Assert.assertEquals(CONFIG_TEXT, updatedItem.getValue());
 
   }

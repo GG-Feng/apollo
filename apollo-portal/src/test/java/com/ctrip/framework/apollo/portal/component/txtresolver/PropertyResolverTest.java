@@ -63,7 +63,7 @@ public class PropertyResolverTest extends AbstractUnitTest {
   public void testAddItemBeforeHasItem() {
 
     ItemChangeSets changeSets = resolver.resolve(1, "x=y\na=b\nb=c\nc=d", mockBaseItemHas3Key());
-    Assert.assertEquals("x", changeSets.getCreateItems().get(0).getKey());
+    Assert.assertEquals("x", changeSets.getCreateItems().getFirst().getKey());
     Assert.assertEquals(1, changeSets.getCreateItems().size());
     Assert.assertEquals(3, changeSets.getUpdateItems().size());
   }
@@ -112,7 +112,7 @@ public class PropertyResolverTest extends AbstractUnitTest {
     ItemChangeSets changeSets = resolver.resolve(1, "a=d", mockBaseItemHas3Key());
     List<ItemDTO> updateItems = changeSets.getUpdateItems();
     Assert.assertEquals(1, updateItems.size());
-    Assert.assertEquals("d", updateItems.get(0).getValue());
+    Assert.assertEquals("d", updateItems.getFirst().getValue());
   }
 
   @Test

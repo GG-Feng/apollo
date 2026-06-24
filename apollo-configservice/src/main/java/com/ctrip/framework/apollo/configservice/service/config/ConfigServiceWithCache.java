@@ -216,7 +216,7 @@ public class ConfigServiceWithCache extends AbstractConfigService {
         try {
           ReleaseMessage latestReleaseMessage =
               releaseMessageService.findLatestReleaseMessageForMessages(Lists.newArrayList(key));
-          Release latestRelease = releaseService.findLatestActiveRelease(namespaceInfo.get(0),
+          Release latestRelease = releaseService.findLatestActiveRelease(namespaceInfo.getFirst(),
               namespaceInfo.get(1), namespaceInfo.get(2));
 
           transaction.setStatus(Transaction.SUCCESS);

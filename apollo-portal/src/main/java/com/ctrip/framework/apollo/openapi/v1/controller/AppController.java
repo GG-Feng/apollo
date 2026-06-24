@@ -164,7 +164,7 @@ public class AppController implements AppManagementApi {
     if (null == apps || apps.isEmpty()) {
       throw new BadRequestException("App not found: " + appId);
     }
-    return ResponseEntity.ok(apps.get(0));
+    return ResponseEntity.ok(apps.getFirst());
   }
 
   /**

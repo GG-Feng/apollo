@@ -299,8 +299,8 @@ public class LdapUserService implements UserService {
     if (StringUtils.isNotBlank(groupSearch)) {
       List<UserInfo> lists =
           searchUserInfoByGroup(groupBase, groupSearch, null, Collections.singletonList(userId));
-      if (lists != null && !lists.isEmpty() && lists.get(0) != null) {
-        return lists.get(0);
+      if (lists != null && !lists.isEmpty() && lists.getFirst() != null) {
+        return lists.getFirst();
       }
       return null;
     }
@@ -322,7 +322,7 @@ public class LdapUserService implements UserService {
     if (StringUtils.isNotBlank(groupSearch)) {
       return searchUserInfoByGroup(groupBase, groupSearch, null, userIds);
     }
-    ContainerCriteria criteria = query().where(loginIdAttrName).is(userIds.get(0));
+    ContainerCriteria criteria = query().where(loginIdAttrName).is(userIds.getFirst());
     userIds.stream().skip(1).forEach(userId -> criteria.or(loginIdAttrName).is(userId));
     return ldapTemplate.search(ldapQueryCriteria().and(criteria), ldapUserInfoMapper);
   }

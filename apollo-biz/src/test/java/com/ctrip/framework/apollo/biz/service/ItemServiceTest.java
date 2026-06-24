@@ -170,11 +170,11 @@ public class ItemServiceTest extends AbstractIntegrationTest {
     Page<ItemInfoDTO> ExpectedItemInfoDTOSByValue =
         itemService.getItemInfoBySearch("", itemValue, PageRequest.of(0, 200));
     Assert.assertEquals(itemInfoDTO.toString(),
-        ExpectedItemInfoDTOSByKeyAndValue.getContent().get(0).toString());
+        ExpectedItemInfoDTOSByKeyAndValue.getContent().getFirst().toString());
     Assert.assertEquals(itemInfoDTO.toString(),
-        ExpectedItemInfoDTOSByKey.getContent().get(0).toString());
+        ExpectedItemInfoDTOSByKey.getContent().getFirst().toString());
     Assert.assertEquals(itemInfoDTO.toString(),
-        ExpectedItemInfoDTOSByValue.getContent().get(0).toString());
+        ExpectedItemInfoDTOSByValue.getContent().getFirst().toString());
 
   }
 

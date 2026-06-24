@@ -327,9 +327,9 @@ class ReleaseBranchInstanceControllerTest {
 
     assertThat(response.getBody()).isNotNull();
     assertThat(response.getBody().getChanges()).hasSize(1);
-    assertThat(response.getBody().getChanges().get(0).getKey()).isEqualTo("timeout");
-    assertThat(response.getBody().getChanges().get(0).getOldValue()).isEqualTo("100");
-    assertThat(response.getBody().getChanges().get(0).getNewValue()).isEqualTo("200");
+    assertThat(response.getBody().getChanges().getFirst().getKey()).isEqualTo("timeout");
+    assertThat(response.getBody().getChanges().getFirst().getOldValue()).isEqualTo("100");
+    assertThat(response.getBody().getChanges().getFirst().getNewValue()).isEqualTo("200");
   }
 
   @Test
@@ -675,7 +675,7 @@ class ReleaseBranchInstanceControllerTest {
 
     assertThat(response.getBody()).isNotNull();
     assertThat(response.getBody().getInstances()).hasSize(1);
-    assertThat(response.getBody().getInstances().get(0).getAppId()).isEqualTo("client-app");
+    assertThat(response.getBody().getInstances().getFirst().getAppId()).isEqualTo("client-app");
   }
 
   @Test
@@ -759,7 +759,7 @@ class ReleaseBranchInstanceControllerTest {
 
     assertThat(response.getBody()).isNotNull();
     assertThat(response.getBody()).hasSize(1);
-    assertThat(response.getBody().get(0).getIp()).isEqualTo("10.0.0.1");
+    assertThat(response.getBody().getFirst().getIp()).isEqualTo("10.0.0.1");
   }
 
   @Test

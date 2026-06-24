@@ -65,13 +65,11 @@ public class UserInfo {
 
   @Override
   public boolean equals(Object o) {
-    if (o instanceof UserInfo) {
+    if (o instanceof UserInfo anotherUser) {
 
       if (o == this) {
         return true;
       }
-
-      UserInfo anotherUser = (UserInfo) o;
       return userId.equals(anotherUser.userId);
     }
     return false;

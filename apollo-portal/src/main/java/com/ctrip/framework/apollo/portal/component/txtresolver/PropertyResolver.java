@@ -88,7 +88,7 @@ public class PropertyResolver implements ConfigTextResolver {
       if (isCommentItem(newItem)) {
         ItemDTO oldItemDTO = null;
         if (!CollectionUtils.isEmpty(baseCommentItems)) {
-          oldItemDTO = baseCommentItems.remove(0);
+          oldItemDTO = baseCommentItems.removeFirst();
         }
 
         handleCommentLine(namespaceId, oldItemDTO, newItem, lineCounter, changeSets);
@@ -98,7 +98,7 @@ public class PropertyResolver implements ConfigTextResolver {
 
         ItemDTO oldItemDTO = null;
         if (!CollectionUtils.isEmpty(baseBlankItems)) {
-          oldItemDTO = baseBlankItems.remove(0);
+          oldItemDTO = baseBlankItems.removeFirst();
         }
 
         handleBlankLine(namespaceId, oldItemDTO, lineCounter, changeSets);

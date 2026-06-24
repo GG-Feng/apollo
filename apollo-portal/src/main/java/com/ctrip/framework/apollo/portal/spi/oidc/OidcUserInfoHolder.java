@@ -61,34 +61,30 @@ public class OidcUserInfoHolder implements UserInfoHolder {
 
   private UserInfo getUserInternal() {
     Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-    if (principal instanceof OidcUser) {
+    if (principal instanceof OidcUser oidcUser) {
       UserInfo userInfo = new UserInfo();
-      OidcUser oidcUser = (OidcUser) principal;
       userInfo.setUserId(oidcUser.getSubject());
       userInfo
           .setName(OidcUserInfoUtil.getOidcUserDisplayName(oidcUser, this.oidcExtendProperties));
       userInfo.setEmail(oidcUser.getEmail());
       return userInfo;
     }
-    if (principal instanceof Jwt) {
-      Jwt jwt = (Jwt) principal;
+    if (principal instanceof Jwt jwt) {
       UserInfo userInfo = new UserInfo();
       userInfo.setUserId(jwt.getSubject());
       userInfo.setName(OidcUserInfoUtil.getJwtUserDisplayName(jwt, this.oidcExtendProperties));
       return userInfo;
     }
     log.debug("principal is neither oidcUser nor jwt, principal=[{}]", principal);
-    if (principal instanceof OAuth2User) {
+    if (principal instanceof OAuth2User oAuth2User) {
       UserInfo userInfo = new UserInfo();
-      OAuth2User oAuth2User = (OAuth2User) principal;
       userInfo.setUserId(oAuth2User.getName());
       userInfo.setName(oAuth2User.getAttribute(StandardClaimNames.PREFERRED_USERNAME));
       userInfo.setEmail(oAuth2User.getAttribute(StandardClaimNames.EMAIL));
       return userInfo;
     }
-    if (principal instanceof Principal) {
+    if (principal instanceof Principal userPrincipal) {
       UserInfo userInfo = new UserInfo();
-      Principal userPrincipal = (Principal) principal;
       userInfo.setUserId(userPrincipal.getName());
       return userInfo;
     }

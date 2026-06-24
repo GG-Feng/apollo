@@ -113,7 +113,7 @@ public class UserControllerTest {
     assertEquals(200, response.getStatusCode().value());
     assertNotNull(response.getBody());
     assertEquals(1, response.getBody().size());
-    assertEquals("jason", response.getBody().get(0).getUserId());
+    assertEquals("jason", response.getBody().getFirst().getUserId());
     verify(userService).searchUsers("ja", 2, 20, true);
   }
 
@@ -179,7 +179,7 @@ public class UserControllerTest {
     assertEquals(200, response.getStatusCode().value());
     assertNotNull(response.getBody());
     assertEquals(1, response.getBody().size());
-    assertEquals("jason", response.getBody().get(0).getUserId());
+    assertEquals("jason", response.getBody().getFirst().getUserId());
     verify(userService).searchUsers("ja", 0, 10, false);
   }
 

@@ -163,14 +163,14 @@ class ServerItemOpenApiServiceTest {
     List<OpenItemDiffDTO> result = service.compareItems(APP_ID, ENV, CLUSTER, NAMESPACE, request);
 
     assertThat(result).hasSize(1);
-    assertThat(result.get(0).getNamespace().getEnv()).isEqualTo("FAT");
-    assertThat(result.get(0).getCreateItems()).extracting(OpenItemDTO::getKey)
+    assertThat(result.getFirst().getNamespace().getEnv()).isEqualTo("FAT");
+    assertThat(result.getFirst().getCreateItems()).extracting(OpenItemDTO::getKey)
         .containsExactly("created");
-    assertThat(result.get(0).getUpdateItems()).extracting(OpenItemDTO::getKey)
+    assertThat(result.getFirst().getUpdateItems()).extracting(OpenItemDTO::getKey)
         .containsExactly("updated");
-    assertThat(result.get(0).getDeleteItems()).extracting(OpenItemDTO::getKey)
+    assertThat(result.getFirst().getDeleteItems()).extracting(OpenItemDTO::getKey)
         .containsExactly("deleted");
-    assertThat(result.get(0).getMessage()).isEqualTo("hidden");
+    assertThat(result.getFirst().getMessage()).isEqualTo("hidden");
   }
 
   @Test

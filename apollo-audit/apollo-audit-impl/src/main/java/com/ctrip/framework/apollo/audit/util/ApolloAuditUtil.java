@@ -45,8 +45,7 @@ public class ApolloAuditUtil {
   }
 
   public static List<Object> toList(Object obj) {
-    if (obj instanceof Collection) {
-      Collection<?> collection = (Collection<?>) obj;
+    if (obj instanceof Collection<?> collection) {
       return new ArrayList<>(collection);
     } else {
       return Collections.singletonList(obj);

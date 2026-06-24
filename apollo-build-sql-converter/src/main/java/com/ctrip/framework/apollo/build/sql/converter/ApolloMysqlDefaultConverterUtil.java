@@ -20,7 +20,7 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
 
@@ -43,7 +43,7 @@ public class ApolloMysqlDefaultConverterUtil {
     String rawText = ApolloSqlConverterUtil.process(sqlTemplate, context);
 
     List<SqlStatement> sqlStatements = ApolloSqlConverterUtil.toStatements(rawText);
-    try (BufferedWriter bufferedWriter = Files.newBufferedWriter(Paths.get(targetSql),
+    try (BufferedWriter bufferedWriter = Files.newBufferedWriter(Path.of(targetSql),
         StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)) {
       for (SqlStatement sqlStatement : sqlStatements) {
         String convertedText = convertMainMysqlLine(sqlStatement, databaseName);

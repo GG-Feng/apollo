@@ -59,12 +59,12 @@ public class OidcAuthenticationSuccessEventListener
   @Override
   public void onApplicationEvent(AuthenticationSuccessEvent event) {
     Object principal = event.getAuthentication().getPrincipal();
-    if (principal instanceof OidcUser) {
-      this.oidcUserLogin((OidcUser) principal);
+    if (principal instanceof OidcUser user) {
+      this.oidcUserLogin(user);
       return;
     }
-    if (principal instanceof Jwt) {
-      this.jwtLogin((Jwt) principal);
+    if (principal instanceof Jwt jwt) {
+      this.jwtLogin(jwt);
       return;
     }
     log.warn("principal is neither oidcUser nor jwt, principal=[{}]", principal);

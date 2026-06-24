@@ -53,9 +53,7 @@ public class ApolloDataSourceScriptDatabaseInitializer extends DataSourceScriptD
   }
 
   private String getJdbcUrl(DataSource dataSource) {
-    if (dataSource instanceof AbstractDriverBasedDataSource) {
-      AbstractDriverBasedDataSource driverBasedDataSource =
-          (AbstractDriverBasedDataSource) dataSource;
+    if (dataSource instanceof AbstractDriverBasedDataSource driverBasedDataSource) {
       return driverBasedDataSource.getUrl();
     }
     SimpleDriverDataSource simpleDriverDataSource =

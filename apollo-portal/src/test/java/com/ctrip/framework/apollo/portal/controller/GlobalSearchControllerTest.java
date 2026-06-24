@@ -94,16 +94,21 @@ public class GlobalSearchControllerTest {
             .contentType(MediaType.APPLICATION_JSON).param("key", "query-key")
             .param("value", "query-value"))
         .andExpect(status().isOk())
-        .andExpect(content().json("{\"body\":[" + "            { \"appId\": \"appid1\",\n"
-            + "            \"envName\": \"env1\",\n"
-            + "            \"clusterName\": \"cluster1\",\n"
-            + "            \"namespaceName\": \"namespace1\",\n"
-            + "            \"key\": \"query-key\",\n" + "            \"value\": \"query-value\"},"
-            + "            { \"appId\": \"appid2\",\n" + "            \"envName\": \"env2\",\n"
-            + "            \"clusterName\": \"cluster2\",\n"
-            + "            \"namespaceName\": \"namespace2\",\n"
-            + "            \"key\": \"query-key\",\n"
-            + "            \"value\": \"query-value\"}],\"hasMoreData\":true,\"message\":\"In DEV , PRO , more than 200 items found (Exceeded the maximum search quantity for a single environment). Please enter more precise criteria to narrow down the search scope.\",\"code\":200}"));
+        .andExpect(content().json("""
+            {"body":[\
+                        { "appId": "appid1",
+                        "envName": "env1",
+                        "clusterName": "cluster1",
+                        "namespaceName": "namespace1",
+                        "key": "query-key",
+                        "value": "query-value"},\
+                        { "appId": "appid2",
+                        "envName": "env2",
+                        "clusterName": "cluster2",
+                        "namespaceName": "namespace2",
+                        "key": "query-key",
+                        "value": "query-value"}],"hasMoreData":true,"message":"In DEV , PRO , more than 200 items found (Exceeded the maximum search quantity for a single environment). Please enter more precise criteria to narrow down the search scope.","code":200}\
+            """));
     verify(portalConfig, times(1)).getPerEnvSearchMaxResults();
     verify(globalSearchService, times(1)).getAllEnvItemInfoBySearch(eq("query-key"),
         eq("query-value"), eq(0), eq(perEnvSearchMaxResults));
@@ -125,16 +130,21 @@ public class GlobalSearchControllerTest {
             .contentType(MediaType.APPLICATION_JSON).param("key", "query-key")
             .param("value", "query-value"))
         .andExpect(status().isOk())
-        .andExpect(content().json("{\"body\":[" + "            { \"appId\": \"appid1\",\n"
-            + "            \"envName\": \"env1\",\n"
-            + "            \"clusterName\": \"cluster1\",\n"
-            + "            \"namespaceName\": \"namespace1\",\n"
-            + "            \"key\": \"query-key\",\n" + "            \"value\": \"query-value\"},"
-            + "            { \"appId\": \"appid2\",\n" + "            \"envName\": \"env2\",\n"
-            + "            \"clusterName\": \"cluster2\",\n"
-            + "            \"namespaceName\": \"namespace2\",\n"
-            + "            \"key\": \"query-key\",\n"
-            + "            \"value\": \"query-value\"}],\"hasMoreData\":false,\"message\":\"OK\",\"code\":200}"));
+        .andExpect(content().json("""
+            {"body":[\
+                        { "appId": "appid1",
+                        "envName": "env1",
+                        "clusterName": "cluster1",
+                        "namespaceName": "namespace1",
+                        "key": "query-key",
+                        "value": "query-value"},\
+                        { "appId": "appid2",
+                        "envName": "env2",
+                        "clusterName": "cluster2",
+                        "namespaceName": "namespace2",
+                        "key": "query-key",
+                        "value": "query-value"}],"hasMoreData":false,"message":"OK","code":200}\
+            """));
     verify(globalSearchService, times(1)).getAllEnvItemInfoBySearch(eq("query-key"),
         eq("query-value"), eq(0), eq(perEnvSearchMaxResults));
   }

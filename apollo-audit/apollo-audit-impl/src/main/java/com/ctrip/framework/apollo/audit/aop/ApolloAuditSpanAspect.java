@@ -76,11 +76,11 @@ public class ApolloAuditSpanAspect {
         if (annotation instanceof ApolloAuditLogDataInfluence) {
           needAudit = true;
         }
-        if (annotation instanceof ApolloAuditLogDataInfluenceTable) {
-          entityName = ((ApolloAuditLogDataInfluenceTable) annotation).tableName();
+        if (annotation instanceof ApolloAuditLogDataInfluenceTable table) {
+          entityName = table.tableName();
         }
-        if (annotation instanceof ApolloAuditLogDataInfluenceTableField) {
-          fieldName = ((ApolloAuditLogDataInfluenceTableField) annotation).fieldName();
+        if (annotation instanceof ApolloAuditLogDataInfluenceTableField field) {
+          fieldName = field.fieldName();
         }
       }
 
@@ -95,8 +95,8 @@ public class ApolloAuditSpanAspect {
     Signature pjpSignature = pjp.getSignature();
     String methodName = pjp.getSignature().getName();
     Class[] parameterTypes = null;
-    if (pjpSignature instanceof MethodSignature) {
-      parameterTypes = ((MethodSignature) pjpSignature).getParameterTypes();
+    if (pjpSignature instanceof MethodSignature signature) {
+      parameterTypes = signature.getParameterTypes();
     }
     try {
       return ReflectUtils.findDeclaredMethod(clazz, methodName, parameterTypes);
@@ -110,8 +110,8 @@ public class ApolloAuditSpanAspect {
       return;
     }
 
-    if (arg instanceof Collection) {
-      for (Object o : (Collection<?>) arg) {
+    if (arg instanceof Collection<?> collection) {
+      for (Object o : collection) {
         String matchedValue = String.valueOf(o);
         api.appendDataInfluence(entityName, ApolloAuditConstants.ANY_MATCHED_ID, fieldName,
             matchedValue);

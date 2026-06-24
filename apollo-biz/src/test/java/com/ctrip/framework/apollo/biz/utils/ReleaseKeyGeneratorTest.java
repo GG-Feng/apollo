@@ -73,7 +73,7 @@ public class ReleaseKeyGeneratorTest {
     List<String> keys = ReleaseMessageKeyGenerator.messageToList(message);
     assert keys != null;
     assertEquals(3, keys.size());
-    assertEquals("appId", keys.get(0));
+    assertEquals("appId", keys.getFirst());
     assertEquals("cluster", keys.get(1));
     assertEquals("namespace", keys.get(2));
 

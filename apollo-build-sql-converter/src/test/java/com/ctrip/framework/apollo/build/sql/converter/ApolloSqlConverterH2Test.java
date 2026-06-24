@@ -17,7 +17,7 @@
 package com.ctrip.framework.apollo.build.sql.converter;
 
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
@@ -43,11 +43,15 @@ class ApolloSqlConverterH2Test {
         repositoryDir + "/apollo-build-sql-converter/target/scripts/sql/checker-h2-test";
 
     // generate checker sql files
-    ApolloSqlConverterUtil.deleteDir(Paths.get(checkerParentDir));
+    ApolloSqlConverterUtil.deleteDir(Path.of(checkerParentDir));
     SqlTemplateGist gists = ApolloSqlConverterUtil.getGists(repositoryDir);
-    SqlTemplateGist h2TestGist = gists.toBuilder().h2Function("\n" + "\n" + "-- H2 Function\n"
-        + "-- ------------------------------------------------------------\n"
-        + "CREATE ALIAS IF NOT EXISTS UNIX_TIMESTAMP FOR \"com.ctrip.framework.apollo.build.sql.converter.TestH2Function.unixTimestamp\";\n")
+    SqlTemplateGist h2TestGist = gists.toBuilder().h2Function("""
+        
+        
+        -- H2 Function
+        -- ------------------------------------------------------------
+        CREATE ALIAS IF NOT EXISTS UNIX_TIMESTAMP FOR "com.ctrip.framework.apollo.build.sql.converter.TestH2Function.unixTimestamp";
+        """)
         .build();
     List<String> srcSqlList =
         ApolloSqlConverter.convert(repositoryDir, srcDir, checkerParentDir, h2TestGist);
@@ -59,7 +63,7 @@ class ApolloSqlConverterH2Test {
     }
 
     // generate test checker sql files
-    ApolloSqlConverterUtil.deleteDir(Paths.get(testCheckerParentDir));
+    ApolloSqlConverterUtil.deleteDir(Path.of(testCheckerParentDir));
     List<String> testSrcSqlList =
         ApolloSqlConverter.convert(repositoryDir, testSrcDir, testCheckerParentDir, h2TestGist);
     List<String> testCheckerSqlList = new ArrayList<>(testSrcSqlList.size());
@@ -118,13 +122,13 @@ class ApolloSqlConverterH2Test {
 
     for (String sqlFile : testCheckerSqlList) {
       if (sqlFile.contains("apolloconfigdb-")) {
-        populator.addScript(new PathResource(Paths.get(sqlFile)));
+        populator.addScript(new PathResource(Path.of(sqlFile)));
       }
     }
 
     for (String sqlFile : checkerSqlList) {
       if (sqlFile.contains("apolloconfigdb-")) {
-        populator.addScript(new PathResource(Paths.get(sqlFile)));
+        populator.addScript(new PathResource(Path.of(sqlFile)));
       }
     }
 
@@ -145,13 +149,13 @@ class ApolloSqlConverterH2Test {
 
     for (String sqlFile : testCheckerSqlList) {
       if (sqlFile.contains("apolloportaldb-")) {
-        populator.addScript(new PathResource(Paths.get(sqlFile)));
+        populator.addScript(new PathResource(Path.of(sqlFile)));
       }
     }
 
     for (String sqlFile : checkerSqlList) {
       if (sqlFile.contains("apolloportaldb-")) {
-        populator.addScript(new PathResource(Paths.get(sqlFile)));
+        populator.addScript(new PathResource(Path.of(sqlFile)));
       }
     }
 

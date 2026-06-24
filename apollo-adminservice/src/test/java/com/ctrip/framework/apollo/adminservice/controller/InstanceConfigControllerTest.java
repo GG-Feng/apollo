@@ -130,11 +130,11 @@ public class InstanceConfigControllerTest {
 
     assertEquals(1, someInstanceDto.getConfigs().size());
     assertEquals(someReleaseDeliveryTime,
-        someInstanceDto.getConfigs().get(0).getReleaseDeliveryTime());
+        someInstanceDto.getConfigs().getFirst().getReleaseDeliveryTime());
 
     assertEquals(1, anotherInstanceDto.getConfigs().size());
     assertEquals(anotherReleaseDeliveryTime,
-        anotherInstanceDto.getConfigs().get(0).getReleaseDeliveryTime());
+        anotherInstanceDto.getConfigs().getFirst().getReleaseDeliveryTime());
   }
 
   @Test(expected = NotFoundException.class)
@@ -224,14 +224,14 @@ public class InstanceConfigControllerTest {
     verifyInstance(anotherInstance, anotherInstanceDto);
 
     assertEquals(someInstanceConfigReleaseKey,
-        someInstanceDto.getConfigs().get(0).getRelease().getReleaseKey());
+        someInstanceDto.getConfigs().getFirst().getRelease().getReleaseKey());
     assertEquals(anotherInstanceConfigReleaseKey,
-        anotherInstanceDto.getConfigs().get(0).getRelease().getReleaseKey());
+        anotherInstanceDto.getConfigs().getFirst().getRelease().getReleaseKey());
 
     assertEquals(someReleaseDeliveryTime,
-        someInstanceDto.getConfigs().get(0).getReleaseDeliveryTime());
+        someInstanceDto.getConfigs().getFirst().getReleaseDeliveryTime());
     assertEquals(anotherReleaseDeliveryTime,
-        anotherInstanceDto.getConfigs().get(0).getReleaseDeliveryTime());
+        anotherInstanceDto.getConfigs().getFirst().getReleaseDeliveryTime());
   }
 
   @Test

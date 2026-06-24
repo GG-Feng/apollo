@@ -63,7 +63,7 @@ public class DatabaseDiscoveryIntegrationTest extends AbstractIntegrationTest {
     // find it
     List<ServiceInstance> serviceInstances = this.discoveryClient.getInstances(serviceName);
     assertEquals(1, serviceInstances.size());
-    ServiceInstance actual = serviceInstances.get(0);
+    ServiceInstance actual = serviceInstances.getFirst();
     assertEquals(serviceName, actual.getServiceName());
     assertEquals(uri, actual.getUri().toString());
     assertEquals(cluster, actual.getCluster());

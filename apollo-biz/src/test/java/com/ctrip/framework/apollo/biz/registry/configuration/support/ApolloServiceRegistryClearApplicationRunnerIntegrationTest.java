@@ -80,7 +80,7 @@ public class ApolloServiceRegistryClearApplicationRunnerIntegrationTest
           this.repository.findByServiceNameAndDataChangeLastModifiedTimeGreaterThan(serviceName,
               LocalDateTime.now().minusDays(3L));
       assertEquals(1, serviceRegistryList.size());
-      ServiceRegistry registry = serviceRegistryList.get(0);
+      ServiceRegistry registry = serviceRegistryList.getFirst();
       assertEquals(serviceName, registry.getServiceName());
       assertEquals(healthUri, registry.getUri());
     }

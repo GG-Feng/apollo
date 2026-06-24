@@ -235,8 +235,8 @@ public class ServerAppOpenApiService implements AppOpenApiService {
         appService.load(env, appId);
       } catch (Exception e) {
         OpenMissEnvDTO entity = new OpenMissEnvDTO();
-        if (e instanceof HttpClientErrorException
-            && ((HttpClientErrorException) e).getStatusCode() == HttpStatus.NOT_FOUND) {
+        if (e instanceof HttpClientErrorException exception
+            && exception.getStatusCode() == HttpStatus.NOT_FOUND) {
           entity.setCode(HttpStatus.OK.value());
           entity.setMessage(env.toString());
         } else {

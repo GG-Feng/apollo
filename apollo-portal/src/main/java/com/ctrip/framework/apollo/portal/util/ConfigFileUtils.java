@@ -99,7 +99,7 @@ public class ConfigFileUtils {
     if (fileNameSplit.size() <= 1) {
       throw new BadRequestException("The file format is invalid.");
     }
-    return fileNameSplit.get(fileNameSplit.size() - 1);
+    return fileNameSplit.getLast();
   }
 
   /**

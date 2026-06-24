@@ -98,8 +98,8 @@ class ServerAppOpenApiServiceTest {
     List<OpenMissEnvDTO> result = service.findMissEnvs(appId);
 
     assertEquals(2, result.size());
-    assertEquals(HttpStatus.OK.value(), result.get(0).getCode());
-    assertEquals("FAT", result.get(0).getMessage());
+    assertEquals(HttpStatus.OK.value(), result.getFirst().getCode());
+    assertEquals("FAT", result.getFirst().getMessage());
     assertEquals(HttpStatus.INTERNAL_SERVER_ERROR.value(), result.get(1).getCode());
     assertEquals("load appId:someApp from env PRO error.", result.get(1).getMessage());
     assertFalse(result.get(1).getMessage().contains("boom"));
@@ -120,10 +120,10 @@ class ServerAppOpenApiServiceTest {
     List<OpenEnvClusterInfo> result = service.getEnvClusterInfo(appId);
 
     assertEquals(1, result.size());
-    assertEquals(HttpStatus.OK.value(), result.get(0).getCode());
-    assertEquals(HttpStatus.OK.getReasonPhrase(), result.get(0).getMessage());
-    assertEquals("DEV", result.get(0).getEnv());
-    assertEquals("default", result.get(0).getClusters().get(0).getName());
+    assertEquals(HttpStatus.OK.value(), result.getFirst().getCode());
+    assertEquals(HttpStatus.OK.getReasonPhrase(), result.getFirst().getMessage());
+    assertEquals("DEV", result.getFirst().getEnv());
+    assertEquals("default", result.getFirst().getClusters().getFirst().getName());
   }
 
   @Test
@@ -135,10 +135,10 @@ class ServerAppOpenApiServiceTest {
     List<OpenEnvClusterInfo> result = service.getEnvClusterInfo(appId);
 
     assertEquals(1, result.size());
-    assertEquals(HttpStatus.INTERNAL_SERVER_ERROR.value(), result.get(0).getCode());
-    assertEquals("DEV", result.get(0).getEnv());
-    assertEquals(0, result.get(0).getClusters().size());
-    assertEquals("load env:DEV cluster error.", result.get(0).getMessage());
-    assertFalse(result.get(0).getMessage().contains("boom"));
+    assertEquals(HttpStatus.INTERNAL_SERVER_ERROR.value(), result.getFirst().getCode());
+    assertEquals("DEV", result.getFirst().getEnv());
+    assertEquals(0, result.getFirst().getClusters().size());
+    assertEquals("load env:DEV cluster error.", result.getFirst().getMessage());
+    assertFalse(result.getFirst().getMessage().contains("boom"));
   }
 }
